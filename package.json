@@ -2,11 +2,13 @@
   "name": "aniruddha-portfolio",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "description": "Developer portfolio",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.18"
   },
   "scripts": {
+    "predev": "node scripts/prebuild.mjs",
     "dev": "next dev --turbopack",
     "prebuild": "node scripts/prebuild.mjs",
     "build": "next build",
@@ -16,7 +18,9 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "images": "node scripts/optimize-images.mjs"
+    "images": "node scripts/optimize-images.mjs",
+    "og": "node scripts/generate-og.mjs",
+    "resume": "python3 scripts/build-resume.py"
   },
   "dependencies": {
     "animejs": "^4.5.0",

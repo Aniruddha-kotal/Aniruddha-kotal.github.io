@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Teko, Audiowide, Electrolize } from 'next/font/google';
+import { content } from '@/content/content';
+import { OG_IMAGE } from '@/lib/seo';
 import { Loader } from '@/components/Loader/Loader';
 import { LoaderGate } from '@/components/Loader/LoaderGate';
 import { Cursor } from '@/components/Cursor/Cursor';
@@ -31,10 +33,55 @@ const electrolize = Electrolize({
   display: 'swap',
 });
 
+const { site, profile } = content;
+
 export const metadata: Metadata = {
-  title: 'Aniruddha Kotal | Software Developer',
-  description:
-    'Software developer with 4.5+ years of experience building Java and Spring Boot services on AWS.',
+  metadataBase: new URL(site.url),
+  title: site.title,
+  description: site.description,
+  authors: [{ name: profile.name, url: site.url }],
+  creator: profile.name,
+  keywords: [
+    'software developer',
+    'backend engineer',
+    'Java developer',
+    'Spring Boot',
+    'AWS',
+    'microservices',
+    'portfolio',
+    'Hyderabad',
+  ],
+  alternates: {
+    canonical: '/',
+    // Lets crawlers and AI agents discover the Markdown version of this page.
+    types: { 'text/markdown': '/portfolio.md' },
+  },
+  openGraph: {
+    type: 'website',
+    url: '/',
+    title: site.title,
+    description: site.description,
+    locale: 'en_US',
+    images: [
+      {
+        url: OG_IMAGE.path,
+        width: OG_IMAGE.width,
+        height: OG_IMAGE.height,
+        alt: `${profile.role}: ${profile.headline}`,
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: site.title,
+    description: site.description,
+    images: [OG_IMAGE.path],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
+  },
 };
 
 export const viewport: Viewport = {
