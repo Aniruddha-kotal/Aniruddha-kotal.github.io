@@ -19,6 +19,7 @@ export function Projects() {
             </ul>
             {project.href && (
               <a
+                data-magnetic
                 href={project.href}
                 className={styles.cardLink}
                 target="_blank"

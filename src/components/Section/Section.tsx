@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { TextReveal } from '@/components/motion/TextReveal';
 import styles from './Section.module.scss';
 
 interface SectionProps {
@@ -23,7 +24,7 @@ export function Section({ id, index, title, children, className }: SectionProps)
           {index}
         </span>
         <h2 id={`${id}-title`} className={styles.title}>
-          {title}
+          <TextReveal text={title} />
         </h2>
         <span className={styles.rule} aria-hidden="true" />
       </header>

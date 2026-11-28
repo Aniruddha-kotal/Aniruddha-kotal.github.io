@@ -1,4 +1,5 @@
 import { content } from '@/content/content';
+import { TextReveal } from '@/components/motion/TextReveal';
 import { HeroScene } from './HeroScene';
 import styles from './Hero.module.scss';
 
@@ -17,7 +18,7 @@ export function Hero() {
           {profile.experienceYears} years · {profile.location}
         </p>
         <h1 id="hero-title" className={styles.title}>
-          <span className={styles.line}>{profile.role}</span>
+          <TextReveal className={styles.line} text={profile.role} trigger="ready" />
         </h1>
         <p className={styles.headline}>{profile.headline}</p>
         <p className={styles.summary}>{profile.summary}</p>

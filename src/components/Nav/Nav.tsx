@@ -57,7 +57,7 @@ export function Nav() {
   return (
     <header className={styles.header}>
       <nav className={styles.nav} aria-label="Primary">
-        <a href="#top" className={styles.top} onClick={(e) => go(e, 'top')}>
+        <a data-magnetic href="#top" className={styles.top} onClick={(e) => go(e, 'top')}>
           <span className="sr-only">Back to top</span>
           <span aria-hidden="true">+</span>
         </a>
@@ -76,6 +76,7 @@ export function Nav() {
           {NAV_ITEMS.map((item, index) => (
             <li key={item.id}>
               <a
+                data-magnetic
                 href={`#${item.id}`}
                 className={`${styles.link} ${active === item.id ? styles.active : ''}`}
                 aria-current={active === item.id ? 'location' : undefined}

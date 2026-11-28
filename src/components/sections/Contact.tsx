@@ -1,4 +1,5 @@
 import { content } from '@/content/content';
+import { TextReveal } from '@/components/motion/TextReveal';
 import { Section } from '@/components/Section/Section';
 import styles from './sections.module.scss';
 
@@ -8,14 +9,19 @@ export function Contact() {
   return (
     <Section id="contact" index="06" title="Contact">
       <div className={styles.contact}>
-        <p className={styles.contactLead}>Open to software developer roles. Let&apos;s talk.</p>
-        <a className={styles.email} href={`mailto:${profile.email}`}>
+        <TextReveal
+          as="p"
+          by="words"
+          className={styles.contactLead}
+          text="Open to software developer roles. Let's talk."
+        />
+        <a data-magnetic className={styles.email} href={`mailto:${profile.email}`}>
           {profile.email}
         </a>
         <ul className={styles.socials}>
           {links.map((link) => (
             <li key={link.href}>
-              <a href={link.href} target="_blank" rel="noreferrer noopener">
+              <a data-magnetic href={link.href} target="_blank" rel="noreferrer noopener">
                 {link.label} ↗
               </a>
             </li>

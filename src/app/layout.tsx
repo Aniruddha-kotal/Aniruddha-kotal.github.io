@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from 'next';
 import { Teko, Audiowide, Electrolize } from 'next/font/google';
 import { Loader } from '@/components/Loader/Loader';
 import { LoaderGate } from '@/components/Loader/LoaderGate';
+import { Cursor } from '@/components/Cursor/Cursor';
+import { Magnetic } from '@/components/motion/Magnetic';
 import { Nav } from '@/components/Nav/Nav';
 import { ScrollProgress } from '@/components/ScrollProgress';
 import { SmoothScroll } from '@/components/SmoothScroll';
@@ -48,6 +50,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SmoothScroll />
         <ScrollProgress />
         <Nav />
+        <Cursor />
+        <Magnetic />
         {children}
       </body>
     </html>

@@ -2,15 +2,18 @@ import { render } from '@testing-library/react';
 import { act } from 'react';
 import { LoaderGate, MIN_LOADER_MS, MAX_LOADER_MS } from './LoaderGate';
 import { READY_EVENT, isReady, onReady } from '@/lib/ready';
+import { DESKTOP, REDUCED, mockMatchMedia } from '@/test-utils';
 
 describe('LoaderGate', () => {
   beforeEach(() => {
     vi.useFakeTimers();
+    mockMatchMedia(DESKTOP);
     delete document.documentElement.dataset.ready;
   });
 
   afterEach(() => {
     vi.useRealTimers();
+    mockMatchMedia(REDUCED);
   });
 
   it('does not mark the page ready before the minimum display time', async () => {
@@ -43,6 +46,15 @@ describe('LoaderGate', () => {
     });
     expect(isReady()).toBe(true);
     Reflect.deleteProperty(document, 'fonts');
+  });
+
+  it('uses a much shorter minimum when the user prefers reduced motion', async () => {
+    mockMatchMedia(REDUCED);
+    render(<LoaderGate />);
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(400);
+    });
+    expect(isReady()).toBe(true);
   });
 
   it('does nothing after unmount', async () => {

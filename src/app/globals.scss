@@ -88,6 +88,12 @@ video {
   outline-offset: 3px;
 }
 
+// Set by <Cursor /> only when the custom cursor is running.
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
