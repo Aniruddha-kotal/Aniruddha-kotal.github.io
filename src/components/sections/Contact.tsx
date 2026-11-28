@@ -1,6 +1,7 @@
 import { content } from '@/content/content';
 import { TextReveal } from '@/components/motion/TextReveal';
 import { BackdropArt } from '@/components/BackdropArt';
+import { ButtonLink } from '@/components/ButtonLink';
 import { Section } from '@/components/Section/Section';
 import styles from './sections.module.scss';
 
@@ -20,6 +21,11 @@ export function Contact() {
         <a data-magnetic className={styles.email} href={`mailto:${profile.email}`}>
           {profile.email}
         </a>
+        <div className={styles.actions} data-reveal>
+          <ButtonLink href={profile.resumePath} download>
+            Download resume
+          </ButtonLink>
+        </div>
         <ul className={styles.socials} data-reveal>
           {links.map((link) => (
             <li key={link.href}>

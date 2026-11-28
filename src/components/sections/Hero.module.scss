@@ -53,6 +53,13 @@
   color: var(--text-dim);
 }
 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
 .cue {
   position: absolute;
   z-index: 1;

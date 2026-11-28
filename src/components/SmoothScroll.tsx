@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import { onReady } from '@/lib/ready';
-import { prefersReducedMotion, setLenis } from '@/lib/scroll';
+import { prefersReducedMotion, scrollToId, setLenis } from '@/lib/scroll';
 
 /**
  * Starts Lenis smooth scrolling and drives it from GSAP's ticker so ScrollTrigger animations stay
@@ -10,6 +10,21 @@ import { prefersReducedMotion, setLenis } from '@/lib/scroll';
  * critical path. Skipped entirely when the user prefers reduced motion.
  */
 export function SmoothScroll() {
+  // Any in-page `#anchor` link (hero buttons, footer links) scrolls smoothly, not just the nav.
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target instanceof Element ? event.target.closest('a[href^="#"]') : null;
+      const id = link?.getAttribute('href')?.slice(1);
+      if (!id || !document.getElementById(id)) return;
+      event.preventDefault();
+      scrollToId(id);
+    };
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, []);
+
   useEffect(() => {
     if (prefersReducedMotion()) return;
 

@@ -54,6 +54,16 @@ describe('Home page', () => {
     for (const img of decorative) expect(img.closest('[aria-hidden="true"]')).not.toBeNull();
   });
 
+  it('offers the resume as a download in the hero and contact sections', () => {
+    const { container } = render(<Home />);
+    for (const id of ['hero', 'contact']) {
+      const section = container.querySelector(`#${id}`) as HTMLElement;
+      const link = within(section).getByRole('link', { name: /download resume/i });
+      expect(link).toHaveAttribute('href', content.profile.resumePath);
+      expect(link).toHaveAttribute('download');
+    }
+  });
+
   it('opens external links safely', () => {
     const { container } = render(<Home />);
     for (const a of container.querySelectorAll('a[target="_blank"]')) {

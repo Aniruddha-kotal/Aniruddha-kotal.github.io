@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { content, type ImageName } from './content';
 import { allImageNames, getImage, imagePath, imageSrcSet } from './images';
@@ -26,6 +26,21 @@ describe('content', () => {
   it('does not expose a phone number', () => {
     const text = JSON.stringify(content);
     expect(text).not.toMatch(/\+?91\s?8918086150|8918086150/);
+  });
+
+  it('points the resume link at a PDF that exists in public/', () => {
+    const { resumePath } = content.profile;
+    expect(resumePath).toMatch(/^\/resume\/.+\.pdf$/);
+    const file = path.join(publicDir, resumePath);
+    expect(existsSync(file)).toBe(true);
+    // %PDF magic number, so a broken or placeholder file is caught.
+    expect(readFileSync(file).subarray(0, 4).toString()).toBe('%PDF');
+  });
+
+  it('keeps the phone number out of the public resume file', () => {
+    const bytes = readFileSync(path.join(publicDir, content.profile.resumePath));
+    expect(bytes.includes('8918086150')).toBe(false);
+    expect(bytes.includes('tel:')).toBe(false);
   });
 
   it('uses only valid absolute https links', () => {

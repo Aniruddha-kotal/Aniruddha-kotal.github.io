@@ -1,5 +1,6 @@
 import { content } from '@/content/content';
 import { TextReveal } from '@/components/motion/TextReveal';
+import { ButtonLink } from '@/components/ButtonLink';
 import { HeroScene } from './HeroScene';
 import styles from './Hero.module.scss';
 
@@ -22,6 +23,14 @@ export function Hero() {
         </h1>
         <p className={styles.headline}>{profile.headline}</p>
         <p className={styles.summary}>{profile.summary}</p>
+        <div className={styles.actions}>
+          <ButtonLink href={profile.resumePath} download>
+            Download resume
+          </ButtonLink>
+          <ButtonLink href="#contact" variant="ghost">
+            Get in touch
+          </ButtonLink>
+        </div>
       </div>
 
       <a href="#about" className={styles.cue}>
