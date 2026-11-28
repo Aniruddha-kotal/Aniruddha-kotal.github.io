@@ -1,0 +1,281 @@
+@use '../../styles/tokens' as *;
+
+// ---------- About ----------
+.aboutGrid {
+  display: grid;
+  gap: 3rem;
+
+  @include up($bp-md) {
+    grid-template-columns: 1.4fr 1fr;
+    align-items: start;
+  }
+}
+
+.aboutText {
+  display: grid;
+  gap: 1.25rem;
+  font-size: clamp(1.1rem, 1rem + 0.7vw, 1.55rem);
+  line-height: 1.55;
+  color: var(--text);
+  max-width: 48ch;
+
+  p:not(:first-child) {
+    color: var(--text-dim);
+  }
+}
+
+.portrait {
+  position: relative;
+  max-width: 26rem;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  border: 1px solid $line;
+  box-shadow: 0 0 80px -20px rgba($purple, 0.8);
+
+  img {
+    border-radius: inherit;
+  }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  margin-top: clamp(3rem, 8vw, 6rem);
+  background: $line;
+  border: 1px solid $line;
+
+  @include up($bp-md) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.stat {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  background: var(--bg);
+
+  dt {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+  }
+
+  dd {
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 6vw, 5rem);
+    line-height: 0.9;
+    color: var(--cyan);
+  }
+}
+
+// ---------- Experience ----------
+.timeline {
+  list-style: none;
+  display: grid;
+  gap: clamp(3rem, 7vw, 5rem);
+}
+
+.role {
+  display: grid;
+  gap: 1.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid $line;
+
+  @include up($bp-md) {
+    grid-template-columns: 14rem 1fr;
+    gap: 3rem;
+  }
+}
+
+.roleMeta {
+  display: grid;
+  gap: 0.25rem;
+  align-content: start;
+}
+
+.period {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: var(--cyan);
+}
+
+.where {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+.roleTitle {
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  margin-bottom: 1rem;
+
+  span {
+    color: var(--text-dim);
+  }
+}
+
+.bullets {
+  display: grid;
+  gap: 0.8rem;
+  padding-left: 1.1rem;
+  color: var(--text-dim);
+  max-width: 70ch;
+
+  li::marker {
+    color: var(--cyan);
+  }
+}
+
+// ---------- Cards (skills / projects) ----------
+.skillGrid,
+.projectGrid {
+  display: grid;
+  gap: 1.25rem;
+
+  @include up($bp-md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.card {
+  display: grid;
+  align-content: start;
+  gap: 0.9rem;
+  padding: 1.75rem;
+  border: 1px solid $line;
+  border-radius: 1rem;
+  background: linear-gradient(160deg, rgba($purple, 0.16), rgba($bg-raised, 0.5));
+}
+
+.cardIndex {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  color: var(--cyan);
+}
+
+.cardTitle {
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+}
+
+.cardMeta {
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.cardLink {
+  justify-self: start;
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+
+  li {
+    padding: 0.3rem 0.8rem;
+    font-size: 0.85rem;
+    color: var(--text);
+    border: 1px solid $line;
+    border-radius: 999px;
+    background: rgba($bg, 0.5);
+  }
+}
+
+// ---------- Gallery ----------
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+
+  @include up($bp-md) {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+.shot {
+  overflow: hidden;
+  border-radius: 0.9rem;
+  border: 1px solid $line;
+}
+
+// ---------- Contact ----------
+.contact {
+  display: grid;
+  gap: 2rem;
+  padding-bottom: 3rem;
+}
+
+.contactLead {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 7vw, 6rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  max-width: 14ch;
+}
+
+.email {
+  justify-self: start;
+  font-family: var(--font-label);
+  font-size: clamp(1rem, 2.4vw, 1.6rem);
+  color: var(--cyan);
+  word-break: break-all;
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  list-style: none;
+
+  a {
+    display: inline-block;
+    padding: 0.7rem 1.3rem;
+    font-family: var(--font-label);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border: 1px solid $line;
+    border-radius: 999px;
+    transition:
+      color 0.25s,
+      border-color 0.25s;
+
+    &:hover {
+      color: var(--cyan);
+      border-color: var(--cyan);
+    }
+  }
+}
+
+.meta {
+  display: grid;
+  gap: 2rem;
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid $line;
+  color: var(--text-dim);
+
+  @include up($bp-md) {
+    grid-template-columns: 1fr 1.4fr;
+  }
+}
+
+.footer {
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}

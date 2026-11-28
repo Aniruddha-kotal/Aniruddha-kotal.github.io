@@ -2,6 +2,9 @@ import type { Metadata, Viewport } from 'next';
 import { Teko, Audiowide, Electrolize } from 'next/font/google';
 import { Loader } from '@/components/Loader/Loader';
 import { LoaderGate } from '@/components/Loader/LoaderGate';
+import { Nav } from '@/components/Nav/Nav';
+import { ScrollProgress } from '@/components/ScrollProgress';
+import { SmoothScroll } from '@/components/SmoothScroll';
 import './globals.scss';
 
 const teko = Teko({
@@ -42,6 +45,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <Loader />
         <LoaderGate />
+        <SmoothScroll />
+        <ScrollProgress />
+        <Nav />
         {children}
       </body>
     </html>

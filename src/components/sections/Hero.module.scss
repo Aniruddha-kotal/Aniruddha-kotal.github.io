@@ -1,0 +1,60 @@
+@use '../../styles/tokens' as *;
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  gap: 1.25rem;
+  padding: 7rem var(--pad-x) 5rem;
+  overflow: hidden;
+}
+
+.kicker {
+  font-family: var(--font-label);
+  font-size: 0.8rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+.title {
+  font-size: clamp(4.5rem, 16vw, 15rem);
+  line-height: 0.82;
+}
+
+.line {
+  display: block;
+}
+
+.headline {
+  font-family: var(--font-label);
+  font-size: clamp(0.85rem, 1.6vw, 1.1rem);
+  letter-spacing: 0.12em;
+  color: var(--text);
+}
+
+.summary {
+  max-width: 52ch;
+  color: var(--text-dim);
+}
+
+.cue {
+  position: absolute;
+  left: var(--pad-x);
+  bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-family: var(--font-label);
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.cueLine {
+  width: 4rem;
+  height: 1px;
+  background: linear-gradient(90deg, var(--cyan), transparent);
+}

@@ -1,35 +1,61 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import Home from './page';
 import { content } from '@/content/content';
-import { allImageNames } from '@/content/images';
+import { NAV_ITEMS } from '@/components/Nav/Nav';
 
-describe('Home page (Task 2 preview)', () => {
-  it('renders the main heading', () => {
+describe('Home page', () => {
+  it('renders a single h1 with the role', () => {
     render(<Home />);
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/software developer/i);
+    const h1s = screen.getAllByRole('heading', { level: 1 });
+    expect(h1s).toHaveLength(1);
+    expect(h1s[0]).toHaveTextContent(/software developer/i);
   });
 
-  it('lists every role, project and skill group from the content', () => {
+  it('renders every nav target section with a labelled heading', () => {
+    const { container } = render(<Home />);
+    for (const item of NAV_ITEMS) {
+      const section = container.querySelector(`#${item.id}`);
+      expect(section, `section #${item.id}`).not.toBeNull();
+      expect(within(section as HTMLElement).getByRole('heading', { level: 2 })).toBeInTheDocument();
+    }
+  });
+
+  it('shows every role, project and skill group from the content', () => {
     render(<Home />);
     for (const role of content.experience) {
-      expect(screen.getByText(new RegExp(role.company))).toBeInTheDocument();
+      expect(screen.getAllByText(new RegExp(role.company)).length).toBeGreaterThan(0);
     }
     for (const project of content.projects) {
-      expect(screen.getByText(project.name)).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: project.name })).toBeInTheDocument();
     }
     for (const group of content.skills) {
-      expect(screen.getByText(`${group.group}:`)).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: group.group })).toBeInTheDocument();
     }
   });
 
-  it('renders all optimised images with dimensions to avoid layout shift', () => {
+  it('gives every image dimensions and alt text', () => {
     const { container } = render(<Home />);
     const imgs = container.querySelectorAll('img');
-    expect(imgs).toHaveLength(allImageNames().length);
+    expect(imgs.length).toBe(1 + content.gallery.length);
     for (const img of imgs) {
       expect(img).toHaveAttribute('width');
       expect(img).toHaveAttribute('height');
-      expect(img).toHaveAttribute('alt');
+      expect(img.getAttribute('alt')?.length).toBeGreaterThan(5);
     }
+  });
+
+  it('opens external links safely', () => {
+    const { container } = render(<Home />);
+    for (const a of container.querySelectorAll('a[target="_blank"]')) {
+      expect(a.getAttribute('rel')).toContain('noopener');
+    }
+  });
+
+  it('has the full name only in the contact area, not in the hero', () => {
+    const { container } = render(<Home />);
+    const hero = container.querySelector('#hero') as HTMLElement;
+    expect(hero.textContent).not.toContain(content.profile.name);
+    const contact = container.querySelector('#contact') as HTMLElement;
+    expect(contact.textContent).toContain(content.profile.name);
   });
 });

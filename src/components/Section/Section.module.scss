@@ -1,0 +1,32 @@
+@use '../../styles/tokens' as *;
+
+.section {
+  position: relative;
+  padding: var(--section-gap) var(--pad-x) 0;
+  scroll-margin-top: 0;
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+  margin-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+.index {
+  font-family: var(--font-label);
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+  color: var(--cyan);
+}
+
+.title {
+  font-size: clamp(3rem, 8vw, 7rem);
+}
+
+.rule {
+  flex: 1;
+  height: 1px;
+  background: $line;
+  align-self: center;
+}
