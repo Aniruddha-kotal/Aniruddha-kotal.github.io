@@ -54,6 +54,18 @@ describe('Home page', () => {
     for (const img of decorative) expect(img.closest('[aria-hidden="true"]')).not.toBeNull();
   });
 
+  it('greets the visitor above the name', () => {
+    const { container } = render(<Home />);
+    const hero = container.querySelector('#hero') as HTMLElement;
+    const greeting = within(hero).getByText(content.profile.greeting, { exact: false });
+    const h1 = screen.getByRole('heading', { level: 1 });
+    // The greeting comes first in the document, so it is the first thing read and seen.
+    expect(greeting.compareDocumentPosition(h1) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    // The waving hand is decorative.
+    const hand = hero.querySelector('svg[aria-hidden="true"]');
+    expect(hand).not.toBeNull();
+  });
+
   it('offers the resume as a download in the hero and contact sections', () => {
     const { container } = render(<Home />);
     for (const id of ['hero', 'contact']) {
@@ -81,10 +93,19 @@ describe('Home page', () => {
     }
   });
 
-  it('has the full name only in the contact area, not in the hero', () => {
+  it('puts the name at the top of the hero, in the h1 together with the role', () => {
     const { container } = render(<Home />);
-    const hero = container.querySelector('#hero') as HTMLElement;
-    expect(hero.textContent).not.toContain(content.profile.name);
+    const h1 = screen.getByRole('heading', { level: 1 });
+    expect(h1).toHaveTextContent(content.profile.name);
+    expect(h1).toHaveTextContent(content.profile.role);
+    // The name comes before the role, so it is what a visitor reads first.
+    const text = h1.textContent ?? '';
+    expect(text.indexOf(content.profile.name)).toBeLessThan(text.indexOf(content.profile.role));
+    expect(container.querySelector('#hero')).toContainElement(h1);
+  });
+
+  it('still signs the page off with the name in the contact footer', () => {
+    const { container } = render(<Home />);
     const contact = container.querySelector('#contact') as HTMLElement;
     expect(contact.textContent).toContain(content.profile.name);
   });

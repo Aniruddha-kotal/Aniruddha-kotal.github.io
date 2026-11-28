@@ -55,6 +55,8 @@ export interface GalleryItem {
 export interface Content {
   site: { url: string; title: string; description: string; locale: string };
   profile: {
+    /** Short welcome shown above the name in the hero. */
+    greeting: string;
     name: string;
     role: string;
     headline: string;
@@ -90,17 +92,19 @@ export const content: Content = {
   },
 
   profile: {
+    greeting: 'Hi, I’m',
     name: 'Aniruddha Kotal',
     role: 'Software Developer',
-    headline: 'Java · Spring Boot · AWS · AI-Assisted Engineering',
+    headline:
+      'Java · Spring Boot · AWS · Microservices · Distributed Systems · AI-Assisted Engineering',
     experienceYears: '4.5+',
     location: 'Hyderabad, India',
     summary:
-      'Backend engineer with 4.5+ years of experience building and operating Java / Spring Boot services on AWS, with strengths in production reliability, large-scale data processing, security remediation and framework upgrades.',
+      'Backend-focused Software Engineer with 4.5+ years of experience building and scaling enterprise applications and cloud-native microservices. Experienced in distributed data processing, production reliability, security modernization, and large-scale backend systems.',
     about: [
-      'I build and run backend services that have to keep working under load. My work centres on Java and Spring Boot on AWS, with a focus on reliability, data volume and security.',
-      'Recent work includes making a DynamoDB copydown job survive partitions of up to 1.6 million records, and leading a Spring Boot 3.5 to 4.0 migration across a production service.',
-      'I use Kiro CLI, Amazon Q and GitHub Copilot daily, and I work with Spring AI, RAG and tool calling.',
+      'I am a Backend Software Engineer with 4.5+ years of experience developing and maintaining enterprise applications across Java, Spring Boot, Ruby on Rails, and AWS.',
+      'At Cornerstone OnDemand, I work on cloud-native services, focusing on scalability, distributed data processing, production reliability, and security modernization. My recent work includes redesigning DynamoDB cleanup workflows for enterprise-scale partitions and upgrading Spring Boot services to the latest framework generation.',
+      'I enjoy solving complex backend engineering problems, improving system performance, and making production systems more reliable. I also leverage AI-assisted development tools such as GitHub Copilot, Amazon Q, and Kiro to improve engineering productivity.',
     ],
     email: 'aniruddhakotal0203@gmail.com',
     resumePath: '/resume/Aniruddha-Kotal-Resume.pdf',

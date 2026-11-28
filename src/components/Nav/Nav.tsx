@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { content } from '@/content/content';
 import { scrollToId } from '@/lib/scroll';
 import styles from './Nav.module.scss';
 
@@ -14,12 +15,14 @@ export const NAV_ITEMS = [
 ] as const;
 
 /**
- * Logo-free navigation. Plain `#hash` links work without JavaScript. With JavaScript, clicks go
- * through Lenis for smooth scrolling and the current section is highlighted.
+ * Navigation. Plain `#hash` links work without JavaScript. With JavaScript, clicks go through Lenis
+ * for smooth scrolling and the current section is highlighted. The name appears next to the "+"
+ * mark once the hero (which already shows it large) has scrolled out of view.
  */
 export function Nav() {
   const [active, setActive] = useState<string>('');
   const [open, setOpen] = useState(false);
+  const [overHero, setOverHero] = useState(false);
 
   useEffect(() => {
     const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
@@ -36,6 +39,16 @@ export function Nav() {
       { rootMargin: '-45% 0px -50% 0px' },
     );
     sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const hero = document.getElementById('hero');
+    if (!hero || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(([entry]) => setOverHero(entry.isIntersecting), {
+      threshold: 0.3,
+    });
+    observer.observe(hero);
     return () => observer.disconnect();
   }, []);
 
@@ -57,9 +70,20 @@ export function Nav() {
   return (
     <header className={styles.header}>
       <nav className={styles.nav} aria-label="Primary">
-        <a data-magnetic href="#top" className={styles.top} onClick={(e) => go(e, 'top')}>
-          <span className="sr-only">Back to top</span>
-          <span aria-hidden="true">+</span>
+        <a
+          data-magnetic
+          href="#top"
+          className={styles.home}
+          data-hero={overHero}
+          aria-label={`${content.profile.name}, back to top`}
+          onClick={(e) => go(e, 'top')}
+        >
+          <span className={styles.mark} aria-hidden="true">
+            +
+          </span>
+          <span className={styles.name} aria-hidden="true">
+            {content.profile.name}
+          </span>
         </a>
 
         <button

@@ -1,6 +1,6 @@
 import { content } from '@/content/content';
 import { TextReveal } from '@/components/motion/TextReveal';
-import { ArrowDown, Download } from 'lucide-react';
+import { ArrowDown, Download, Hand } from 'lucide-react';
 import { ButtonLink } from '@/components/ButtonLink';
 import { HeroScene } from './HeroScene';
 import styles from './Hero.module.scss';
@@ -16,12 +16,18 @@ export function Hero() {
       <HeroScene />
 
       <div className={styles.content}>
+        <p className={styles.greeting}>
+          <Hand className={styles.wave} size={22} aria-hidden="true" strokeWidth={1.75} />
+          <TextReveal text={profile.greeting} trigger="ready" />
+        </p>
+        {/* One h1 carrying both the name and the role, so search engines and screen readers get both. */}
+        <h1 id="hero-title" className={styles.heading}>
+          <TextReveal className={styles.name} text={profile.name} trigger="ready" delay={250} />
+          <TextReveal className={styles.title} text={profile.role} trigger="ready" delay={550} />
+        </h1>
         <p className={styles.kicker}>
           {profile.experienceYears} years · {profile.location}
         </p>
-        <h1 id="hero-title" className={styles.title}>
-          <TextReveal className={styles.line} text={profile.role} trigger="ready" />
-        </h1>
         <p className={styles.headline}>{profile.headline}</p>
         <p className={styles.summary}>{profile.summary}</p>
         <div className={styles.actions}>

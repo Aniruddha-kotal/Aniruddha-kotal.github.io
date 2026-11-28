@@ -22,6 +22,11 @@ describe('content', () => {
     expect(profile.about.length).toBeGreaterThan(0);
   });
 
+  it('has a greeting to show above the name', () => {
+    expect(content.profile.greeting.trim().length).toBeGreaterThan(2);
+    expect(content.profile.greeting).toMatch(/hi/i);
+  });
+
   it('does not expose a phone number', () => {
     const text = JSON.stringify(content);
     expect(text).not.toMatch(/\+?91\s?8918086150|8918086150/);

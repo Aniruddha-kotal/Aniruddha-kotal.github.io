@@ -22,13 +22,20 @@
   }
 }
 
-.top {
+.home {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  color: var(--text-dim);
+}
+
+// The "+" mark (circle)
+.mark {
   display: grid;
   place-items: center;
   width: 2.25rem;
   height: 2.25rem;
   font-family: var(--font-label);
-  color: var(--text-dim);
   border: 1px solid $line;
   border-radius: 50%;
   background: rgba($bg, 0.55);
@@ -37,9 +44,38 @@
     color 0.25s,
     border-color 0.25s;
 
-  &:hover {
+  .home:hover & {
     color: var(--cyan);
     border-color: var(--cyan);
+  }
+}
+
+// The name. It is shown large in the hero, so the nav only shows it after scrolling past.
+.name {
+  padding: 0.5rem 0.95rem;
+  font-family: var(--font-label);
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--text);
+  border: 1px solid $line;
+  border-radius: 999px;
+  background: rgba($bg, 0.55);
+  backdrop-filter: blur(10px);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease,
+    visibility 0s linear 0s;
+
+  .home[data-hero='true'] & {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-8px);
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s ease,
+      visibility 0s linear 0.25s;
   }
 }
 

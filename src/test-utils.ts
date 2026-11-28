@@ -34,12 +34,15 @@ export class FakeIntersectionObserver {
   static instances: FakeIntersectionObserver[] = [];
   callback: ObserverCallback;
   disconnected = false;
+  observed: Element[] = [];
 
   constructor(callback: ObserverCallback) {
     this.callback = callback;
     FakeIntersectionObserver.instances.push(this);
   }
-  observe() {}
+  observe(element: Element) {
+    this.observed.push(element);
+  }
   unobserve() {}
   disconnect() {
     this.disconnected = true;
