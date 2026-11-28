@@ -1,19 +1,27 @@
 import { content } from '@/content/content';
+import { HeroScene } from './HeroScene';
 import styles from './Hero.module.scss';
 
-/** First screen. Pure server-rendered text so it can be the LCP element. 3D is layered in Task 5. */
+/**
+ * First screen. The text is plain server-rendered HTML so it is the LCP element and paints without
+ * any JavaScript. The WebGL particle face loads later, behind it (see HeroScene).
+ */
 export function Hero() {
   const { profile } = content;
   return (
     <section id="hero" className={styles.hero} aria-labelledby="hero-title">
-      <p className={styles.kicker}>
-        {profile.experienceYears} years · {profile.location}
-      </p>
-      <h1 id="hero-title" className={styles.title}>
-        <span className={styles.line}>{profile.role}</span>
-      </h1>
-      <p className={styles.headline}>{profile.headline}</p>
-      <p className={styles.summary}>{profile.summary}</p>
+      <HeroScene />
+
+      <div className={styles.content}>
+        <p className={styles.kicker}>
+          {profile.experienceYears} years · {profile.location}
+        </p>
+        <h1 id="hero-title" className={styles.title}>
+          <span className={styles.line}>{profile.role}</span>
+        </h1>
+        <p className={styles.headline}>{profile.headline}</p>
+        <p className={styles.summary}>{profile.summary}</p>
+      </div>
 
       <a href="#about" className={styles.cue}>
         <span className="sr-only">Scroll to about</span>

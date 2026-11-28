@@ -10,6 +10,20 @@
   overflow: hidden;
 }
 
+.content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 1.25rem;
+  // Keep the text clear of the face on wide screens
+  max-width: min(100%, 64rem);
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
+}
+
 .kicker {
   font-family: var(--font-label);
   font-size: 0.8rem;
@@ -19,7 +33,7 @@
 }
 
 .title {
-  font-size: clamp(4.5rem, 16vw, 15rem);
+  font-size: clamp(4rem, 11.5vw, 11rem);
   line-height: 0.82;
 }
 
@@ -41,6 +55,7 @@
 
 .cue {
   position: absolute;
+  z-index: 1;
   left: var(--pad-x);
   bottom: 2rem;
   display: flex;

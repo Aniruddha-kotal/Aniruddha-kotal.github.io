@@ -3,6 +3,11 @@ import Home from './page';
 import { content } from '@/content/content';
 import { NAV_ITEMS } from '@/components/Nav/Nav';
 
+// jsdom has no WebGL, so the 3D scene is replaced with a stub that never resolves.
+vi.mock('@/lib/three/particleScene', () => ({
+  createParticleScene: () => new Promise(() => {}),
+}));
+
 describe('Home page', () => {
   it('renders a single h1 with the role', () => {
     render(<Home />);

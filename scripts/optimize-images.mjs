@@ -116,5 +116,17 @@ for (const [file, { name, kind }] of Object.entries(SOURCES)) {
   console.log(`✓ ${name} -> ${widths.join(', ')} px`);
 }
 
+// High-contrast grayscale of the face art. The hero particle shader samples this (not the
+// tinted version) so mid-tones stay bright enough to read as a face. Not used as a visible image.
+const faceFile = Object.entries(SOURCES).find(([, v]) => v.name === 'art-face')[0];
+await sharp(path.join(srcDir, faceFile))
+  .rotate()
+  .greyscale()
+  .normalise()
+  .resize({ width: 480 })
+  .webp({ quality: 85 })
+  .toFile(path.join(outDir, 'art-face-mask.webp'));
+console.log('✓ art-face-mask (particle source)');
+
 writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
 console.log(`Manifest written: ${path.relative(root, manifestPath)}`);
