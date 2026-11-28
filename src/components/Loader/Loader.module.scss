@@ -1,0 +1,147 @@
+@use '../../styles/tokens' as *;
+
+// Animated integer for the CSS-only percentage counter.
+@property --loader-n {
+  syntax: '<integer>';
+  inherits: false;
+  initial-value: 0;
+}
+
+$fill-time: 1.3s;
+$exit-time: 0.9s;
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.25rem;
+  background:
+    radial-gradient(ellipse at 50% 120%, rgba($purple, 0.55), transparent 60%),
+    radial-gradient(ellipse at 50% -20%, rgba($cyan, 0.12), transparent 55%), $bg;
+  transform: translateY(0);
+  visibility: visible;
+  // No-JS safety net: hide after 4s even if LoaderGate never runs.
+  animation: loader-failsafe 0.6s ease 4s forwards;
+}
+
+// LoaderGate sets data-ready on <html> when fonts and the page are ready.
+:global(html[data-ready='true']) .loader {
+  transform: translateY(-100%);
+  visibility: hidden;
+  transition:
+    transform $exit-time cubic-bezier(0.77, 0, 0.18, 1),
+    visibility 0s linear $exit-time;
+  animation: none;
+}
+
+.label {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+.count {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: clamp(6rem, 22vw, 15rem);
+  line-height: 0.85;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  animation: loader-count $fill-time cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  counter-reset: loader-n var(--loader-n);
+
+  &::before {
+    content: counter(loader-n);
+  }
+  &::after {
+    content: '%';
+    font-size: 0.28em;
+    margin-left: 0.12em;
+    vertical-align: top;
+    color: var(--cyan);
+  }
+}
+
+.track {
+  width: min(70vw, 28rem);
+  height: 2px;
+  background: $line;
+  overflow: hidden;
+}
+
+.bar {
+  display: block;
+  height: 100%;
+  background: var(--cyan);
+  box-shadow: 0 0 14px 1px rgba($cyan, 0.7);
+  transform-origin: left;
+  transform: scaleX(0);
+  animation: loader-bar $fill-time cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+// Corner "+" marks
+.corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  opacity: 0.7;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    background: var(--text-dim);
+  }
+  &::before {
+    left: 6px;
+    top: 0;
+    width: 2px;
+    height: 100%;
+  }
+  &::after {
+    top: 6px;
+    left: 0;
+    height: 2px;
+    width: 100%;
+  }
+}
+.tl {
+  top: 1.5rem;
+  left: 1.5rem;
+}
+.tr {
+  top: 1.5rem;
+  right: 1.5rem;
+}
+.bl {
+  bottom: 1.5rem;
+  left: 1.5rem;
+}
+.br {
+  bottom: 1.5rem;
+  right: 1.5rem;
+}
+
+@keyframes loader-count {
+  to {
+    --loader-n: 100;
+  }
+}
+
+@keyframes loader-bar {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes loader-failsafe {
+  to {
+    transform: translateY(-100%);
+    visibility: hidden;
+  }
+}

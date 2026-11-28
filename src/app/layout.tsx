@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Teko, Audiowide, Electrolize } from 'next/font/google';
+import { Loader } from '@/components/Loader/Loader';
+import { LoaderGate } from '@/components/Loader/LoaderGate';
 import './globals.scss';
 
 const teko = Teko({
@@ -37,7 +39,11 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${teko.variable} ${audiowide.variable} ${electrolize.variable}`}>
-      <body>{children}</body>
+      <body>
+        <Loader />
+        <LoaderGate />
+        {children}
+      </body>
     </html>
   );
 }

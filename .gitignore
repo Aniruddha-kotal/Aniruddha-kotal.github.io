@@ -12,3 +12,6 @@ next-env.d.ts
 tsconfig.tsbuildinfo
 # raw source images stay local; optimized output in public/img is committed
 source-images
+
+# temporary helper scripts
+scripts/_*
