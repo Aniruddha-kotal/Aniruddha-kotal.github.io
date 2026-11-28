@@ -1,0 +1,76 @@
+@use '../../styles/tokens' as *;
+
+.hud {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+}
+
+// Group transforms spin around the centre of the 600x600 viewBox.
+.spinSlow,
+.spinReverse {
+  transform-origin: 300px 300px;
+}
+.spinSlow {
+  animation: spin 160s linear infinite;
+}
+.spinReverse {
+  animation: spin 220s linear infinite reverse;
+}
+
+.cross {
+  stroke: rgba($cyan, 0.18);
+  stroke-width: 1;
+  stroke-dasharray: 3 7;
+}
+
+.dotted {
+  stroke: rgba($cyan, 0.35);
+  stroke-width: 1.2;
+  stroke-dasharray: 1 9;
+  stroke-linecap: round;
+}
+
+.solid {
+  stroke: rgba($text, 0.14);
+  stroke-width: 1;
+}
+
+.dashedPurple {
+  stroke: rgba(#9a6bff, 0.5);
+  stroke-width: 1.2;
+  stroke-dasharray: 8 12;
+}
+
+.tick {
+  stroke: rgba($text, 0.22);
+  stroke-width: 1;
+}
+
+.tickMajor {
+  stroke: rgba($cyan, 0.7);
+  stroke-width: 1.6;
+}
+
+.label {
+  fill: rgba($cyan, 0.75);
+  font-family: var(--font-label);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.readout {
+  fill: rgba($text, 0.55);
+  font-family: var(--font-label);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

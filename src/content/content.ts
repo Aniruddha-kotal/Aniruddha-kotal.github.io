@@ -3,15 +3,7 @@
 // The phone number is intentionally not included because the site is public.
 
 export type ImageName =
-  | 'art-face'
-  | 'art-hand'
-  | 'art-smoke'
-  | 'portrait-kurta'
-  | 'portrait-rocks'
-  | 'portrait-smile'
-  | 'portrait-hall'
-  | 'portrait-pots'
-  | 'portrait-crossed';
+  'art-face' | 'art-hand' | 'about-cutout' | 'moment-kurta' | 'moment-crossed' | 'moment-rocks';
 
 export interface LinkItem {
   label: string;
@@ -56,6 +48,8 @@ export interface Education {
 export interface GalleryItem {
   image: ImageName;
   alt: string;
+  /** Short caption shown under the frame. */
+  label: string;
 }
 
 export interface Content {
@@ -72,6 +66,8 @@ export interface Content {
     resumePath: string;
     portrait: ImageName;
     portraitAlt: string;
+    /** Technologies written around the ring behind the portrait. */
+    hudLabels: string[];
   };
   links: LinkItem[];
   stats: Stat[];
@@ -81,7 +77,7 @@ export interface Content {
   education: Education[];
   achievements: string[];
   gallery: GalleryItem[];
-  backgrounds: { hero: ImageName; contact: ImageName; about: ImageName };
+  backgrounds: { hero: ImageName; contact: ImageName };
 }
 
 export const content: Content = {
@@ -108,8 +104,10 @@ export const content: Content = {
     ],
     email: 'aniruddhakotal0203@gmail.com',
     resumePath: '/resume/Aniruddha-Kotal-Resume.pdf',
-    portrait: 'portrait-smile',
-    portraitAlt: 'Aniruddha Kotal smiling, wearing glasses and a beige shirt',
+    portrait: 'about-cutout',
+    portraitAlt:
+      'Aniruddha Kotal in profile, wearing glasses and a checked shirt, with his right side dissolving into cyan particles',
+    hudLabels: ['Java', 'Spring Boot', 'AWS', 'Kubernetes', 'Docker', 'Kafka', 'Spring AI', 'RAG'],
   },
 
   links: [
@@ -270,12 +268,22 @@ export const content: Content = {
   ],
 
   gallery: [
-    { image: 'portrait-kurta', alt: 'Aniruddha Kotal in a cream kurta against a blue sky' },
-    { image: 'portrait-rocks', alt: 'Aniruddha Kotal sitting on rocks by a mountain stream' },
-    { image: 'portrait-hall', alt: 'Aniruddha Kotal standing in a hall with red curtains' },
-    { image: 'portrait-pots', alt: 'Aniruddha Kotal among clay pots in a lantern-lit courtyard' },
-    { image: 'portrait-crossed', alt: 'Aniruddha Kotal with arms crossed, looking to the side' },
+    {
+      image: 'moment-kurta',
+      alt: 'Aniruddha Kotal in a cream kurta, looking to the side as his right side dissolves into cyan particles',
+      label: 'Dissolve',
+    },
+    {
+      image: 'moment-crossed',
+      alt: 'Black and white portrait of Aniruddha Kotal with arms crossed, sharp against a blurred background',
+      label: 'Noir',
+    },
+    {
+      image: 'moment-rocks',
+      alt: 'Aniruddha Kotal in sunglasses and a checked jacket, seated with hands clasped, lit with cyan and purple edge light',
+      label: 'Signal',
+    },
   ],
 
-  backgrounds: { hero: 'art-face', contact: 'art-hand', about: 'art-smoke' },
+  backgrounds: { hero: 'art-face', contact: 'art-hand' },
 };

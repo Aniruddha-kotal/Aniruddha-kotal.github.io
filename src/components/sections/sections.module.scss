@@ -12,6 +12,8 @@
 }
 
 .aboutText {
+  position: relative;
+  z-index: 2; // always above the ring's labels
   display: grid;
   gap: 1.25rem;
   font-size: clamp(1.1rem, 1rem + 0.7vw, 1.55rem);
@@ -24,16 +26,42 @@
   }
 }
 
-.portrait {
+.stage {
   position: relative;
-  max-width: 26rem;
-  border-radius: 1.25rem;
-  overflow: hidden;
-  border: 1px solid $line;
-  box-shadow: 0 0 80px -20px rgba($purple, 0.8);
+  width: 100%;
+  max-width: 34rem;
+  aspect-ratio: 4 / 5;
+  margin-inline: auto;
+}
+
+.stageGlow {
+  position: absolute;
+  inset: 4% -12% -6%;
+  background:
+    radial-gradient(closest-side at 42% 46%, rgba($purple, 0.6), transparent 78%),
+    radial-gradient(closest-side at 62% 70%, rgba($cyan, 0.12), transparent 70%);
+  filter: blur(6px);
+}
+
+// The ring is centred on the subject's chest, not on the stage.
+.ring {
+  position: absolute;
+  width: 100%;
+  aspect-ratio: 1;
+  left: -4%;
+  top: 4%;
+}
+
+// The cut-out is wider than the stage because the particle cloud trails off to the right; the
+// section clips anything that goes past the page edge.
+.cutout {
+  position: absolute;
+  left: -4%;
+  bottom: 0;
+  width: 132%;
 
   img {
-    border-radius: inherit;
+    filter: drop-shadow(0 0 28px rgba($cyan, 0.18));
   }
 }
 
@@ -196,21 +224,76 @@
   }
 }
 
-// ---------- Gallery ----------
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
+// ---------- Moments ----------
+.moments {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  align-items: center;
 
   @include up($bp-md) {
-    grid-template-columns: repeat(5, 1fr);
+    flex-direction: row;
+    align-items: flex-end;
+    gap: clamp(0.25rem, 1vw, 1rem);
   }
 }
 
-.shot {
-  overflow: hidden;
-  border-radius: 0.9rem;
-  border: 1px solid $line;
+// Width follows aspect ratio, so every frame has the same height.
+.moment {
+  position: relative;
+  width: min(100%, 26rem);
+
+  @include up($bp-md) {
+    width: auto;
+    flex: var(--aspect, 1) 1 0;
+    min-width: 0;
+
+    // Stagger the frames so the row has a rhythm instead of a flat baseline.
+    &:nth-child(2) {
+      padding-bottom: 3.5rem;
+    }
+    &:nth-child(3) {
+      padding-bottom: 1.25rem;
+    }
+  }
+
+  img {
+    position: relative;
+    filter: drop-shadow(0 0 22px rgba($cyan, 0.14));
+    transition:
+      transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+      filter 0.5s ease;
+  }
+
+  &:hover img {
+    transform: scale(1.025);
+    filter: drop-shadow(0 0 34px rgba($cyan, 0.32));
+  }
+}
+
+.momentGlow {
+  position: absolute;
+  inset: 6% -14% 4%;
+  background: radial-gradient(closest-side, rgba($purple, 0.5), transparent 75%);
+  filter: blur(4px);
+  pointer-events: none;
+}
+
+.momentLabel {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  margin-top: 0.4rem;
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+
+  span {
+    color: var(--cyan);
+  }
 }
 
 // ---------- Contact ----------

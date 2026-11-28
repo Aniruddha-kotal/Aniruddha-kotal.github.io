@@ -6,7 +6,7 @@
 // Metadata (EXIF, GPS) is stripped from every output file.
 
 import sharp from 'sharp';
-import { mkdirSync, writeFileSync, readdirSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -15,18 +15,17 @@ const srcDir = path.join(root, 'source-images');
 const outDir = path.join(root, 'public', 'img');
 const manifestPath = path.join(root, 'src', 'content', 'images.generated.json');
 
-// source file name -> { name, kind }
-const SOURCES = {
-  '826adf9ea947cf9442a6bb7b7025538a.jpg': { name: 'art-face', kind: 'art' },
-  '8e63d097d80271a79ef811a4ce88522a.jpg': { name: 'art-hand', kind: 'art' },
-  'aaa8c8127759b194f1a58e147bf966e7.jpg': { name: 'art-smoke', kind: 'art' },
-  'WhatsApp Image 2026-11-28 at 5.06.18 PM (1).jpeg': { name: 'portrait-kurta', kind: 'photo' },
-  'WhatsApp Image 2026-11-28 at 5.06.18 PM.jpeg': { name: 'portrait-rocks', kind: 'photo' },
-  'WhatsApp Image 2026-11-28 at 5.06.19 PM (1).jpeg': { name: 'portrait-smile', kind: 'photo' },
-  'WhatsApp Image 2026-11-28 at 5.06.19 PM.jpeg': { name: 'portrait-hall', kind: 'photo' },
-  'WhatsApp Image 2026-11-28 at 5.06.20 PM (1).jpeg': { name: 'portrait-pots', kind: 'photo' },
-  'WhatsApp Image 2026-11-28 at 5.06.20 PM.jpeg': { name: 'portrait-crossed', kind: 'photo' },
-};
+// Files are relative to source-images/.
+//   art   -> abstract artwork, tinted with the site's duotone
+//   alpha -> portraits made by `npm run portraits` (transparent PNGs), optimised as they are
+const SOURCES = [
+  { file: '826adf9ea947cf9442a6bb7b7025538a.jpg', name: 'art-face', kind: 'art' },
+  { file: '8e63d097d80271a79ef811a4ce88522a.jpg', name: 'art-hand', kind: 'art' },
+  { file: 'processed/about-cutout.png', name: 'about-cutout', kind: 'alpha' },
+  { file: 'processed/moment-kurta.png', name: 'moment-kurta', kind: 'alpha' },
+  { file: 'processed/moment-crossed.png', name: 'moment-crossed', kind: 'alpha' },
+  { file: 'processed/moment-rocks.png', name: 'moment-rocks', kind: 'alpha' },
+];
 
 const WIDTHS = [480, 960, 1440];
 
@@ -74,14 +73,16 @@ rmSync(outDir, { recursive: true, force: true });
 mkdirSync(outDir, { recursive: true });
 mkdirSync(path.dirname(manifestPath), { recursive: true });
 
-const present = new Set(readdirSync(srcDir));
 const manifest = {};
 
-for (const [file, { name, kind }] of Object.entries(SOURCES)) {
-  if (!present.has(file)) {
-    throw new Error(`Missing source image: ${file}`);
-  }
+for (const { file, name, kind } of SOURCES) {
   const input = path.join(srcDir, file);
+  if (!existsSync(input)) {
+    throw new Error(
+      `Missing source image: ${file}${kind === 'alpha' ? ' (run npm run portraits first)' : ''}`,
+    );
+  }
+  const hasAlpha = kind === 'alpha';
   const base = kind === 'art' ? await duotone(await sharp(input).toBuffer()) : null;
   const pipeline = () => (base ? sharp(base) : sharp(input).rotate());
 
@@ -96,14 +97,18 @@ for (const [file, { name, kind }] of Object.entries(SOURCES)) {
   for (const w of widths) {
     const resized = () => pipeline().resize({ width: w, withoutEnlargement: true });
     await resized()
-      .avif({ quality: 55, effort: 4 })
+      .avif({ quality: hasAlpha ? 62 : 55, effort: 4 })
       .toFile(path.join(outDir, `${name}-${w}.avif`));
     await resized()
-      .webp({ quality: 78 })
+      .webp({ quality: hasAlpha ? 82 : 78, alphaQuality: 90 })
       .toFile(path.join(outDir, `${name}-${w}.webp`));
   }
 
-  const blurBuf = await pipeline().resize({ width: 16 }).blur(1).jpeg({ quality: 50 }).toBuffer();
+  // A blurred placeholder only makes sense for opaque images. Behind a transparent cut-out it
+  // would show up as a visible rectangle.
+  const blurBuf = hasAlpha
+    ? null
+    : await pipeline().resize({ width: 16 }).blur(1).jpeg({ quality: 50 }).toBuffer();
 
   manifest[name] = {
     kind,
@@ -111,14 +116,15 @@ for (const [file, { name, kind }] of Object.entries(SOURCES)) {
     width: widths[widths.length - 1],
     height: Math.round(widths[widths.length - 1] / aspect),
     widths,
-    blur: `data:image/jpeg;base64,${blurBuf.toString('base64')}`,
+    alpha: hasAlpha,
+    blur: blurBuf ? `data:image/jpeg;base64,${blurBuf.toString('base64')}` : '',
   };
   console.log(`✓ ${name} -> ${widths.join(', ')} px`);
 }
 
 // High-contrast grayscale of the face art. The hero particle shader samples this (not the
 // tinted version) so mid-tones stay bright enough to read as a face. Not used as a visible image.
-const faceFile = Object.entries(SOURCES).find(([, v]) => v.name === 'art-face')[0];
+const faceFile = SOURCES.find((entry) => entry.name === 'art-face').file;
 await sharp(path.join(srcDir, faceFile))
   .rotate()
   .greyscale()

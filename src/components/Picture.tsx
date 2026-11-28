@@ -46,8 +46,8 @@ export function Picture({
         className={className}
         data-parallax={parallax}
         style={{
-          backgroundImage: `url(${meta.blur})`,
-          backgroundSize: 'cover',
+          // A blurred placeholder behind a transparent cut-out would show as a visible rectangle.
+          ...(meta.blur ? { backgroundImage: `url(${meta.blur})`, backgroundSize: 'cover' } : {}),
           width: '100%',
           height: 'auto',
           ...style,

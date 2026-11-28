@@ -7,6 +7,9 @@ export interface ImageMeta {
   width: number;
   height: number;
   widths: number[];
+  /** True for transparent cut-outs. These have no blur placeholder. */
+  alpha: boolean;
+  /** Tiny blurred preview as a data URI, or an empty string for transparent images. */
   blur: string;
 }
 

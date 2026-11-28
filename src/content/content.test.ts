@@ -10,7 +10,6 @@ function referencedImages(): ImageName[] {
     content.profile.portrait,
     content.backgrounds.hero,
     content.backgrounds.contact,
-    content.backgrounds.about,
     ...content.gallery.map((g) => g.image),
   ];
 }
@@ -61,7 +60,10 @@ describe('content', () => {
   });
 
   it('gives every gallery image alt text', () => {
-    for (const item of content.gallery) expect(item.alt.trim().length).toBeGreaterThan(10);
+    for (const item of content.gallery) {
+      expect(item.alt.trim().length).toBeGreaterThan(10);
+      expect(item.label.trim().length).toBeGreaterThan(0);
+    }
     expect(content.profile.portraitAlt.trim().length).toBeGreaterThan(10);
   });
 });
@@ -83,10 +85,27 @@ describe('images', () => {
     }
   });
 
-  it('provides a blur placeholder and a valid srcset', () => {
+  it('gives opaque images a blur placeholder and transparent cut-outs none', () => {
     for (const name of allImageNames()) {
-      expect(getImage(name).blur).toMatch(/^data:image\/jpeg;base64,/);
-      expect(imageSrcSet(name, 'webp')).toMatch(/\.webp \d+w/);
+      const meta = getImage(name);
+      if (meta.alpha) {
+        // A blurred rectangle behind a cut-out would show through its transparent areas.
+        expect(meta.blur, name).toBe('');
+      } else {
+        expect(meta.blur, name).toMatch(/^data:image\/jpeg;base64,/);
+      }
     }
+  });
+
+  it('provides a valid srcset for every image', () => {
+    for (const name of allImageNames()) {
+      expect(imageSrcSet(name, 'webp')).toMatch(/\.webp \d+w/);
+      expect(imageSrcSet(name, 'avif')).toMatch(/\.avif \d+w/);
+    }
+  });
+
+  it('uses transparent cut-outs for the portrait and every moment', () => {
+    expect(getImage(content.profile.portrait).alpha).toBe(true);
+    for (const item of content.gallery) expect(getImage(item.image).alpha, item.image).toBe(true);
   });
 });

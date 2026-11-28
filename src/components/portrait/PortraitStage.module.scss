@@ -1,0 +1,16 @@
+.stage {
+  position: relative;
+}
+
+// Layers fill the stage and drift against the cursor by --depth pixels.
+.layer {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(
+    calc(var(--sx, 0) * var(--depth, 0) * -1px),
+    calc(var(--sy, 0) * var(--depth, 0) * -1px),
+    0
+  );
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  pointer-events: none;
+}
