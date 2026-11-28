@@ -1,5 +1,6 @@
 import { content } from '@/content/content';
 import { TextReveal } from '@/components/motion/TextReveal';
+import { ArrowDown, Download } from 'lucide-react';
 import { ButtonLink } from '@/components/ButtonLink';
 import { HeroScene } from './HeroScene';
 import styles from './Hero.module.scss';
@@ -25,10 +26,12 @@ export function Hero() {
         <p className={styles.summary}>{profile.summary}</p>
         <div className={styles.actions}>
           <ButtonLink href={profile.resumePath} download>
+            <Download size={16} aria-hidden="true" strokeWidth={1.75} />
             Download resume
           </ButtonLink>
           <ButtonLink href="#contact" variant="ghost">
             Get in touch
+            <ArrowDown size={16} aria-hidden="true" strokeWidth={1.75} />
           </ButtonLink>
         </div>
       </div>

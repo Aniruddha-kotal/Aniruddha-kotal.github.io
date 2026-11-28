@@ -64,6 +64,16 @@ describe('Home page', () => {
     }
   });
 
+  it('keeps icons decorative so link names stay clean', () => {
+    const { container } = render(<Home />);
+    const icons = container.querySelectorAll('a svg, button svg');
+    expect(icons.length).toBeGreaterThanOrEqual(8);
+    for (const icon of icons) expect(icon).toHaveAttribute('aria-hidden', 'true');
+    // The icon must not leak into the accessible name.
+    expect(screen.getAllByRole('link', { name: 'LinkedIn' }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole('link', { name: 'Get in touch' }).length).toBeGreaterThan(0);
+  });
+
   it('opens external links safely', () => {
     const { container } = render(<Home />);
     for (const a of container.querySelectorAll('a[target="_blank"]')) {

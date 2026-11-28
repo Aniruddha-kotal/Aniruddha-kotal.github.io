@@ -1,4 +1,5 @@
 import { content } from '@/content/content';
+import { ArrowUpRight } from 'lucide-react';
 import { TiltCard } from '@/components/motion/TiltCard';
 import { Section } from '@/components/Section/Section';
 import styles from './sections.module.scss';
@@ -26,7 +27,8 @@ export function Projects() {
                 target="_blank"
                 rel="noreferrer noopener"
               >
-                {project.hrefLabel ?? 'View project'} ↗
+                {project.hrefLabel ?? 'View project'}
+                <ArrowUpRight size={14} aria-hidden="true" strokeWidth={1.75} />
               </a>
             )}
           </TiltCard>
