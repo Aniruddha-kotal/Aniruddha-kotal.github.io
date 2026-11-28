@@ -93,6 +93,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${teko.variable} ${audiowide.variable} ${electrolize.variable}`}>
       <body>
+        <a className="skip-link" href="#top">
+          Skip to content
+        </a>
         <Loader />
         <LoaderGate />
         <SmoothScroll />

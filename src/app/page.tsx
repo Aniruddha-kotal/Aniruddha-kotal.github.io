@@ -10,7 +10,7 @@ import { Contact } from '@/components/sections/Contact';
 
 export default function Home() {
   return (
-    <main id="top">
+    <main id="top" tabIndex={-1}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdString(buildJsonLd(content)) }}

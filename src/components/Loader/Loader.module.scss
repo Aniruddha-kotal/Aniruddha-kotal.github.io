@@ -37,6 +37,14 @@ $exit-time: 0.9s;
   animation: none;
 }
 
+// Reduced motion: no slide and no delayed fade. Once the page is ready the loader is simply gone.
+@include reduced-motion {
+  :global(html[data-ready='true']) .loader {
+    transition: none;
+    visibility: hidden;
+  }
+}
+
 .label {
   font-family: var(--font-label);
   font-size: 0.75rem;

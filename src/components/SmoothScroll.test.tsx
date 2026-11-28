@@ -24,6 +24,22 @@ describe('SmoothScroll anchor handling', () => {
     expect(document.getElementById('contact')!.scrollIntoView).toHaveBeenCalled();
   });
 
+  it('moves keyboard focus to a focusable target, like a native anchor (skip link)', () => {
+    document.body.insertAdjacentHTML(
+      'beforeend',
+      '<a id="skip" href="#top">Skip</a><main id="top" tabindex="-1"></main>',
+    );
+    render(<SmoothScroll />);
+    fireEvent.click(document.getElementById('skip')!);
+    expect(document.activeElement).toBe(document.getElementById('top'));
+  });
+
+  it('does not force focus onto targets that are not focusable', () => {
+    render(<SmoothScroll />);
+    fireEvent.click(document.getElementById('in-page')!);
+    expect(document.activeElement).toBe(document.body);
+  });
+
   it('leaves anchors to missing ids and external links alone', () => {
     render(<SmoothScroll />);
     expect(fireEvent.click(document.getElementById('missing')!)).toBe(true);

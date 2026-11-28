@@ -17,9 +17,12 @@ export function SmoothScroll() {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const link = event.target instanceof Element ? event.target.closest('a[href^="#"]') : null;
       const id = link?.getAttribute('href')?.slice(1);
-      if (!id || !document.getElementById(id)) return;
+      const target = id ? document.getElementById(id) : null;
+      if (!id || !target) return;
       event.preventDefault();
       scrollToId(id);
+      // Native anchors also move keyboard focus. Do the same for targets that can take it.
+      if (target.hasAttribute('tabindex')) target.focus({ preventScroll: true });
     };
     document.addEventListener('click', onClick);
     return () => document.removeEventListener('click', onClick);

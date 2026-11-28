@@ -25,7 +25,11 @@ export function scrollToId(id: string): void {
   const el = document.getElementById(id);
   if (!el) return;
   if (instance) {
-    instance.scrollTo(el, { duration: 1.4 });
+    // Pass an absolute position, not the element. Given an element, Lenis adds its own cached
+    // scroll value to the element's rect, which is stale if the page was just scrolled natively
+    // (touch, keyboard, scrollIntoView) and sends the page to the wrong place.
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    instance.scrollTo(top, { duration: 1.4 });
     return;
   }
   el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
