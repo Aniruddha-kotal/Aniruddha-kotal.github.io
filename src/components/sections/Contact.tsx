@@ -3,6 +3,7 @@ import { TextReveal } from '@/components/motion/TextReveal';
 import { ArrowUpRight, Download, Mail } from 'lucide-react';
 import { BackdropArt } from '@/components/BackdropArt';
 import { ButtonLink } from '@/components/ButtonLink';
+import { SocialIcon } from '@/components/icons/SocialIcon';
 import { Section } from '@/components/Section/Section';
 import styles from './sections.module.scss';
 
@@ -33,6 +34,7 @@ export function Contact() {
           {links.map((link) => (
             <li key={link.href}>
               <a data-magnetic href={link.href} target="_blank" rel="noreferrer noopener">
+                <SocialIcon name={link.icon} size={18} className={styles.brand} />
                 {link.label}
                 <ArrowUpRight size={14} aria-hidden="true" strokeWidth={1.75} />
               </a>

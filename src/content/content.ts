@@ -5,9 +5,13 @@
 export type ImageName =
   'art-face' | 'art-hand' | 'about-cutout' | 'moment-kurta' | 'moment-crossed' | 'moment-rocks';
 
+/** Which brand mark to show next to a social link. See components/icons/SocialIcon.tsx. */
+export type SocialIconName = 'linkedin' | 'github' | 'instagram' | 'leetcode' | 'codingninjas';
+
 export interface LinkItem {
   label: string;
   href: string;
+  icon: SocialIconName;
 }
 
 export interface Stat {
@@ -115,13 +119,15 @@ export const content: Content = {
   },
 
   links: [
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/aniruddha-kotal/' },
-    { label: 'GitHub', href: 'https://github.com/Aniruddha-kotal' },
-    { label: 'LeetCode', href: 'https://leetcode.com/u/aniruddhakotal0203/' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/aniruddha-kotal/', icon: 'linkedin' },
+    { label: 'GitHub', href: 'https://github.com/Aniruddha-kotal', icon: 'github' },
+    { label: 'LeetCode', href: 'https://leetcode.com/u/aniruddhakotal0203/', icon: 'leetcode' },
     {
       label: 'Coding Ninjas',
       href: 'https://www.naukri.com/code360/profile/f1c9c071-325a-4303-81c7-9fd6dca3c23c',
+      icon: 'codingninjas',
     },
+    { label: 'Instagram', href: 'https://www.instagram.com/the_xoy/', icon: 'instagram' },
   ],
 
   stats: [

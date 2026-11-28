@@ -86,6 +86,20 @@ describe('Home page', () => {
     expect(screen.getAllByRole('link', { name: 'Get in touch' }).length).toBeGreaterThan(0);
   });
 
+  it('shows a brand icon with every social link, without changing the link names', () => {
+    const { container } = render(<Home />);
+    const contact = container.querySelector('#contact') as HTMLElement;
+    for (const link of content.links) {
+      const anchor = within(contact).getByRole('link', { name: link.label });
+      expect(anchor).toHaveAttribute('href', link.href);
+      const icons = anchor.querySelectorAll('svg');
+      // The brand mark and the small arrow, both decorative.
+      expect(icons.length).toBeGreaterThanOrEqual(2);
+      for (const icon of icons) expect(icon).toHaveAttribute('aria-hidden', 'true');
+    }
+    expect(within(contact).getByRole('link', { name: 'Instagram' })).toBeInTheDocument();
+  });
+
   it('opens external links safely', () => {
     const { container } = render(<Home />);
     for (const a of container.querySelectorAll('a[target="_blank"]')) {
