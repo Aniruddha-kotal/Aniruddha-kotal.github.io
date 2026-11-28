@@ -3,9 +3,9 @@
 .main {
   min-height: 100vh;
   display: grid;
-  align-content: center;
+  align-content: start;
   gap: 1.5rem;
-  padding: 0 var(--pad-x);
+  padding: 4rem var(--pad-x);
   background: radial-gradient(ellipse at 70% 20%, rgba($purple, 0.35), transparent 55%), var(--bg);
 }
 
@@ -52,4 +52,38 @@
 .cyan {
   background: var(--cyan);
   color: var(--bg);
+}
+
+.main section {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 80ch;
+}
+.main h2 {
+  font-size: 2.2rem;
+  color: var(--cyan);
+}
+.main h3 {
+  font-size: 1.5rem;
+  margin-top: 0.6rem;
+}
+.main ul {
+  padding-left: 1.2rem;
+  color: var(--text-dim);
+}
+.main a {
+  color: var(--cyan);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: 1rem;
+
+  figcaption {
+    font-family: var(--font-label);
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    margin-top: 0.3rem;
+  }
 }

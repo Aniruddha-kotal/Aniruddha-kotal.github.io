@@ -1,0 +1,77 @@
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import { content, type ImageName } from './content';
+import { allImageNames, getImage, imagePath, imageSrcSet } from './images';
+
+const publicDir = path.resolve(__dirname, '../../public');
+
+function referencedImages(): ImageName[] {
+  return [
+    content.profile.portrait,
+    content.backgrounds.hero,
+    content.backgrounds.contact,
+    content.backgrounds.about,
+    ...content.gallery.map((g) => g.image),
+  ];
+}
+
+describe('content', () => {
+  it('has the required profile fields', () => {
+    const { profile } = content;
+    expect(profile.name).toBe('Aniruddha Kotal');
+    expect(profile.email).toMatch(/^[^@\s]+@[^@\s]+\.[^@\s]+$/);
+    expect(profile.about.length).toBeGreaterThan(0);
+  });
+
+  it('does not expose a phone number', () => {
+    const text = JSON.stringify(content);
+    expect(text).not.toMatch(/\+?91\s?8918086150|8918086150/);
+  });
+
+  it('uses only valid absolute https links', () => {
+    for (const link of content.links) {
+      expect(link.href).toMatch(/^https:\/\//);
+    }
+    for (const project of content.projects) {
+      if (project.href) expect(project.href).toMatch(/^https:\/\//);
+    }
+  });
+
+  it('has experience, skills and projects with content', () => {
+    expect(content.experience.length).toBeGreaterThanOrEqual(2);
+    for (const role of content.experience) expect(role.highlights.length).toBeGreaterThan(0);
+    for (const group of content.skills) expect(group.items.length).toBeGreaterThan(0);
+    expect(content.projects.length).toBeGreaterThan(0);
+    expect(content.stats.length).toBe(4);
+  });
+
+  it('gives every gallery image alt text', () => {
+    for (const item of content.gallery) expect(item.alt.trim().length).toBeGreaterThan(10);
+    expect(content.profile.portraitAlt.trim().length).toBeGreaterThan(10);
+  });
+});
+
+describe('images', () => {
+  it('has a manifest entry for every image the content references', () => {
+    const known = new Set(allImageNames());
+    for (const name of referencedImages()) expect(known.has(name)).toBe(true);
+  });
+
+  it('has every AVIF and WebP file on disk', () => {
+    for (const name of allImageNames()) {
+      const meta = getImage(name);
+      expect(meta.widths.length).toBeGreaterThan(0);
+      for (const w of meta.widths) {
+        expect(existsSync(path.join(publicDir, imagePath(name, w, 'avif')))).toBe(true);
+        expect(existsSync(path.join(publicDir, imagePath(name, w, 'webp')))).toBe(true);
+      }
+    }
+  });
+
+  it('provides a blur placeholder and a valid srcset', () => {
+    for (const name of allImageNames()) {
+      expect(getImage(name).blur).toMatch(/^data:image\/jpeg;base64,/);
+      expect(imageSrcSet(name, 'webp')).toMatch(/\.webp \d+w/);
+    }
+  });
+});

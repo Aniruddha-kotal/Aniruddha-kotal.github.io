@@ -1,0 +1,281 @@
+// Single source of truth for all site copy. The UI, SEO metadata and the AI-readable files
+// (llms.txt, llms-full.txt, portfolio.md) are all generated from this file.
+// The phone number is intentionally not included because the site is public.
+
+export type ImageName =
+  | 'art-face'
+  | 'art-hand'
+  | 'art-smoke'
+  | 'portrait-kurta'
+  | 'portrait-rocks'
+  | 'portrait-smile'
+  | 'portrait-hall'
+  | 'portrait-pots'
+  | 'portrait-crossed';
+
+export interface LinkItem {
+  label: string;
+  href: string;
+}
+
+export interface Stat {
+  value: number;
+  suffix: string;
+  label: string;
+}
+
+export interface Role {
+  company: string;
+  title: string;
+  location: string;
+  period: string;
+  highlights: string[];
+}
+
+export interface SkillGroup {
+  group: string;
+  items: string[];
+}
+
+export interface Project {
+  name: string;
+  period: string;
+  stack: string[];
+  summary: string;
+  href?: string;
+  hrefLabel?: string;
+}
+
+export interface Education {
+  school: string;
+  degree: string;
+  period: string;
+  note: string;
+}
+
+export interface GalleryItem {
+  image: ImageName;
+  alt: string;
+}
+
+export interface Content {
+  site: { url: string; title: string; description: string; locale: string };
+  profile: {
+    name: string;
+    role: string;
+    headline: string;
+    experienceYears: string;
+    location: string;
+    summary: string;
+    about: string[];
+    email: string;
+    resumePath: string;
+    portrait: ImageName;
+    portraitAlt: string;
+  };
+  links: LinkItem[];
+  stats: Stat[];
+  experience: Role[];
+  skills: SkillGroup[];
+  projects: Project[];
+  education: Education[];
+  achievements: string[];
+  gallery: GalleryItem[];
+  backgrounds: { hero: ImageName; contact: ImageName; about: ImageName };
+}
+
+export const content: Content = {
+  site: {
+    url: 'https://aniruddha-kotal.github.io',
+    title: 'Aniruddha Kotal | Software Developer (Java, Spring Boot, AWS)',
+    description:
+      'Portfolio of Aniruddha Kotal, a software developer with 4.5+ years of experience building and operating Java and Spring Boot services on AWS.',
+    locale: 'en',
+  },
+
+  profile: {
+    name: 'Aniruddha Kotal',
+    role: 'Software Developer',
+    headline: 'Java · Spring Boot · AWS · AI-Assisted Engineering',
+    experienceYears: '4.5+',
+    location: 'Hyderabad, India',
+    summary:
+      'Backend engineer with 4.5+ years of experience building and operating Java / Spring Boot services on AWS, with strengths in production reliability, large-scale data processing, security remediation and framework upgrades.',
+    about: [
+      'I build and run backend services that have to keep working under load. My work centres on Java and Spring Boot on AWS, with a focus on reliability, data volume and security.',
+      'Recent work includes making a DynamoDB copydown job survive partitions of up to 1.6 million records, and leading a Spring Boot 3.5 to 4.0 migration across a production service.',
+      'I use Kiro CLI, Amazon Q and GitHub Copilot daily, and I work with Spring AI, RAG and tool calling.',
+    ],
+    email: 'aniruddhakotal0203@gmail.com',
+    resumePath: '/resume/Aniruddha-Kotal-Resume.pdf',
+    portrait: 'portrait-smile',
+    portraitAlt: 'Aniruddha Kotal smiling, wearing glasses and a beige shirt',
+  },
+
+  links: [
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/aniruddha-kotal/' },
+    { label: 'GitHub', href: 'https://github.com/Aniruddha-kotal' },
+    { label: 'LeetCode', href: 'https://leetcode.com/u/aniruddhakotal0203/' },
+    {
+      label: 'Coding Ninjas',
+      href: 'https://www.naukri.com/code360/profile/f1c9c071-325a-4303-81c7-9fd6dca3c23c',
+    },
+  ],
+
+  stats: [
+    { value: 4.5, suffix: '+', label: 'Years of experience' },
+    { value: 1.6, suffix: 'M', label: 'Records handled per partition' },
+    { value: 600, suffix: '+', label: 'DSA problems solved' },
+    { value: 90, suffix: '%', label: 'Less engineering dependency for localization updates' },
+  ],
+
+  experience: [
+    {
+      company: 'Cornerstone OnDemand',
+      title: 'Software Developer',
+      location: 'Hyderabad',
+      period: 'May 2024 – Present',
+      highlights: [
+        'Scaled the DataKosh DynamoDB copydown for enterprise partitions of up to 1.6M records with streaming page-by-page deletes, exponential-backoff batch retries and checkpointed cleanup that resumes across Lambda invocations, eliminating memory failures and recurring production failures.',
+        'Led the Spring Boot 3.5 to 4.0 migration of LXP Hub Service, moving to Spring Framework 7, Spring Security 7, Tomcat 11 and Spring Cloud AWS 4 (AWS SDK v2), clearing about 54 deferred container CVEs and fixing MongoDB configuration and SQS listener regressions.',
+        'Improved AWS production reliability by fixing ECS disk-exhaustion deployment failures with RAM-backed tmpfs and larger nodes across production regions. Reduced Splunk ingestion costs through activity-log optimization and added TTL-based lifecycle policies for 80+ event types.',
+        'Remediated dozens of Prisma and Black Duck vulnerabilities across DataKosh services and LXP Hub (Spring, Tomcat, Netty, Jackson, Logback, Bouncy Castle), unblocking CI security gates and releases across 12+ environments.',
+        'Built an enterprise dynamic translation framework that lets administrators manage 1,000+ UI labels across 25+ languages through a React.js interface, cutting engineering dependency for localization updates by 90%.',
+        'Implemented admin-controlled role management through SAML responses, enabling dynamic user-role administration.',
+      ],
+    },
+    {
+      company: 'IBM',
+      title: 'Software Developer',
+      location: 'Kolkata',
+      period: 'September 2021 – June 2023',
+      highlights: [
+        'Led development and maintenance of a finance invoice-tracking application with live tracking, serving 50,000+ users, and integrated five company regions, expanding the client base by 10%.',
+        'Developed an AWS-based file-transfer solution to migrate workloads off on-premises infrastructure, reducing server costs by 40% and improving application response time by 30%.',
+      ],
+    },
+  ],
+
+  skills: [
+    {
+      group: 'Languages & Data',
+      items: [
+        'Java',
+        'Ruby on Rails',
+        'JavaScript',
+        'SQL',
+        'DynamoDB',
+        'MySQL',
+        'MongoDB',
+        'PostgreSQL',
+        'Redis',
+      ],
+    },
+    {
+      group: 'Backend',
+      items: [
+        'Spring Boot 3.x / 4.x',
+        'Spring Security',
+        'Spring Cloud',
+        'REST APIs',
+        'Microservices',
+        'Kafka',
+        'SQS / SNS',
+        'JWT / OAuth2',
+        'SAML',
+        'Design Patterns',
+      ],
+    },
+    {
+      group: 'AI & Agentic',
+      items: [
+        'Kiro CLI',
+        'Amazon Q',
+        'GitHub Copilot',
+        'Spring AI',
+        'RAG',
+        'Tool Calling',
+        'Advisors',
+        'Prompt Engineering',
+      ],
+    },
+    {
+      group: 'Cloud & DevOps',
+      items: [
+        'AWS Lambda',
+        'ECS',
+        'S3',
+        'SQS',
+        'SNS',
+        'CloudFormation',
+        'Docker',
+        'Kubernetes',
+        'Jenkins',
+        'Bitbucket Pipelines',
+        'Git',
+        'Splunk',
+        'Prisma / Black Duck',
+        'CI/CD',
+      ],
+    },
+  ],
+
+  projects: [
+    {
+      name: 'DataKosh DynamoDB Copydown',
+      period: 'Cornerstone OnDemand',
+      stack: ['Java', 'AWS Lambda', 'DynamoDB'],
+      summary:
+        'Reworked a copydown job so enterprise partitions with up to 1.6M records no longer run out of memory. It deletes page by page, retries batches with exponential backoff, and checkpoints its progress so a cleanup can resume across Lambda invocations.',
+    },
+    {
+      name: 'LXP Hub Service: Spring Boot 4 Migration',
+      period: 'Cornerstone OnDemand',
+      stack: ['Spring Boot 4', 'Spring Security 7', 'Tomcat 11', 'AWS SDK v2'],
+      summary:
+        'Upgraded a production service from Spring Boot 3.5 to 4.0, clearing about 54 deferred container CVEs. Traced a Mongo database-name regression and an SQS listener registration failure to their root causes and fixed both.',
+    },
+    {
+      name: 'ElectroKart',
+      period: 'April 2023',
+      stack: ['Java', 'Spring Boot', 'MySQL', 'Docker', 'Kubernetes'],
+      summary:
+        'Modular Spring Boot e-commerce backend with JWT / OAuth2 (Okta) and Spring Security, payment gateway integration, circuit-breaker resilience and JUnit 5 test coverage.',
+      href: 'https://github.com/Aniruddha-kotal/ElectroKart',
+      hrefLabel: 'View on GitHub',
+    },
+    {
+      name: 'NodeCraft Inventory Manager',
+      period: 'December 2023',
+      stack: ['Node.js', 'PostgreSQL', 'AWS EC2'],
+      summary:
+        'Node.js REST backend on PostgreSQL with Bitbucket Pipelines CI/CD to AWS EC2, PM2 process management and API validation.',
+      href: 'https://bitbucket.org/aniruddhaws/node/src/development/',
+      hrefLabel: 'View on Bitbucket',
+    },
+  ],
+
+  education: [
+    {
+      school: "St. Mary's Group of Institutions, Hyderabad",
+      degree: 'B.Tech, Computer Science and Engineering',
+      period: '2016 – 2020',
+      note: 'Affiliated to JNTU Hyderabad',
+    },
+  ],
+
+  achievements: [
+    'Solved 600+ DSA problems on LeetCode and Coding Ninjas, and holds the Ninja Dominator rank (highest) in the Coding Ninjas League.',
+    'Microservices with Spring Boot, Spring Cloud, Docker and Kubernetes (Udemy certificate).',
+  ],
+
+  gallery: [
+    { image: 'portrait-kurta', alt: 'Aniruddha Kotal in a cream kurta against a blue sky' },
+    { image: 'portrait-rocks', alt: 'Aniruddha Kotal sitting on rocks by a mountain stream' },
+    { image: 'portrait-hall', alt: 'Aniruddha Kotal standing in a hall with red curtains' },
+    { image: 'portrait-pots', alt: 'Aniruddha Kotal among clay pots in a lantern-lit courtyard' },
+    { image: 'portrait-crossed', alt: 'Aniruddha Kotal with arms crossed, looking to the side' },
+  ],
+
+  backgrounds: { hero: 'art-face', contact: 'art-hand', about: 'art-smoke' },
+};
