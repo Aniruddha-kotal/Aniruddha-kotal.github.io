@@ -7,7 +7,7 @@ export function Experience() {
     <Section id="experience" index="02" title="Experience">
       <ol className={styles.timeline}>
         {content.experience.map((role) => (
-          <li key={role.company} className={styles.role}>
+          <li key={role.company} className={styles.role} data-reveal>
             <div className={styles.roleMeta}>
               <p className={styles.period}>{role.period}</p>
               <p className={styles.where}>{role.location}</p>

@@ -1,13 +1,15 @@
 import { content } from '@/content/content';
 import { TextReveal } from '@/components/motion/TextReveal';
+import { BackdropArt } from '@/components/BackdropArt';
 import { Section } from '@/components/Section/Section';
 import styles from './sections.module.scss';
 
 /** The only place the full name appears on the page. Resume download is wired up in Task 8. */
 export function Contact() {
-  const { profile, links, education, achievements } = content;
+  const { profile, links, education, achievements, backgrounds } = content;
   return (
     <Section id="contact" index="06" title="Contact">
+      <BackdropArt name={backgrounds.contact} side="right" opacity={0.5} />
       <div className={styles.contact}>
         <TextReveal
           as="p"
@@ -18,7 +20,7 @@ export function Contact() {
         <a data-magnetic className={styles.email} href={`mailto:${profile.email}`}>
           {profile.email}
         </a>
-        <ul className={styles.socials}>
+        <ul className={styles.socials} data-reveal>
           {links.map((link) => (
             <li key={link.href}>
               <a data-magnetic href={link.href} target="_blank" rel="noreferrer noopener">
@@ -28,7 +30,7 @@ export function Contact() {
           ))}
         </ul>
 
-        <div className={styles.meta}>
+        <div className={styles.meta} data-reveal>
           <div>
             <h3 className={styles.cardTitle}>Education</h3>
             {education.map((e) => (

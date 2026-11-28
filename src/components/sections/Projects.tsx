@@ -1,4 +1,5 @@
 import { content } from '@/content/content';
+import { TiltCard } from '@/components/motion/TiltCard';
 import { Section } from '@/components/Section/Section';
 import styles from './sections.module.scss';
 
@@ -7,7 +8,7 @@ export function Projects() {
     <Section id="projects" index="04" title="Projects">
       <div className={styles.projectGrid}>
         {content.projects.map((project, index) => (
-          <article key={project.name} className={styles.card}>
+          <TiltCard key={project.name} className={styles.card}>
             <p className={styles.cardIndex}>{String(index + 1).padStart(2, '0')}</p>
             <h3 className={styles.cardTitle}>{project.name}</h3>
             <p className={styles.cardMeta}>{project.period}</p>
@@ -28,7 +29,7 @@ export function Projects() {
                 {project.hrefLabel ?? 'View project'} ↗
               </a>
             )}
-          </article>
+          </TiltCard>
         ))}
       </div>
     </Section>

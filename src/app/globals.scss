@@ -32,9 +32,10 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+// The page colour lives on <html> only. A background on <body> would paint over the
+// negative-z-index decorative art (BackdropArt).
 body {
   min-height: 100vh;
-  background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
   font-size: clamp(1rem, 0.95rem + 0.25vw, 1.15rem);

@@ -4,6 +4,7 @@ import { Loader } from '@/components/Loader/Loader';
 import { LoaderGate } from '@/components/Loader/LoaderGate';
 import { Cursor } from '@/components/Cursor/Cursor';
 import { Magnetic } from '@/components/motion/Magnetic';
+import { ScrollEffects } from '@/components/motion/ScrollEffects';
 import { Nav } from '@/components/Nav/Nav';
 import { ScrollProgress } from '@/components/ScrollProgress';
 import { SmoothScroll } from '@/components/SmoothScroll';
@@ -52,6 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Nav />
         <Cursor />
         <Magnetic />
+        <ScrollEffects />
         {children}
       </body>
     </html>

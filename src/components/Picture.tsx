@@ -11,6 +11,8 @@ interface PictureProps {
   priority?: boolean;
   className?: string;
   style?: CSSProperties;
+  /** Percent of the image height it drifts while scrolling (needs <ScrollEffects />). */
+  parallax?: number;
 }
 
 /**
@@ -24,6 +26,7 @@ export function Picture({
   priority = false,
   className,
   style,
+  parallax,
 }: PictureProps) {
   const meta = getImage(name);
   const largest = meta.widths[meta.widths.length - 1];
@@ -41,6 +44,7 @@ export function Picture({
         decoding={priority ? 'sync' : 'async'}
         fetchPriority={priority ? 'high' : 'auto'}
         className={className}
+        data-parallax={parallax}
         style={{
           backgroundImage: `url(${meta.blur})`,
           backgroundSize: 'cover',

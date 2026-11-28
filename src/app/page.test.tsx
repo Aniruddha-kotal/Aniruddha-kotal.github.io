@@ -38,15 +38,20 @@ describe('Home page', () => {
     }
   });
 
-  it('gives every image dimensions and alt text', () => {
+  it('gives every image dimensions, and either alt text or a hidden decorative wrapper', () => {
     const { container } = render(<Home />);
-    const imgs = container.querySelectorAll('img');
-    expect(imgs.length).toBe(1 + content.gallery.length);
+    const imgs = Array.from(container.querySelectorAll('img'));
+    const informative = imgs.filter((img) => img.getAttribute('alt'));
+    const decorative = imgs.filter((img) => img.getAttribute('alt') === '');
+
+    expect(informative).toHaveLength(1 + content.gallery.length);
+    expect(decorative.length).toBeGreaterThan(0);
     for (const img of imgs) {
       expect(img).toHaveAttribute('width');
       expect(img).toHaveAttribute('height');
-      expect(img.getAttribute('alt')?.length).toBeGreaterThan(5);
     }
+    for (const img of informative) expect(img.getAttribute('alt')!.length).toBeGreaterThan(5);
+    for (const img of decorative) expect(img.closest('[aria-hidden="true"]')).not.toBeNull();
   });
 
   it('opens external links safely', () => {

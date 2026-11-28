@@ -4,6 +4,8 @@
   position: relative;
   padding: var(--section-gap) var(--pad-x) 0;
   scroll-margin-top: 0;
+  // Decorative art may bleed past the edge; clip it without creating a scroll container.
+  overflow-x: clip;
 }
 
 .head {

@@ -1,0 +1,29 @@
+.backdrop {
+  position: absolute;
+  top: 8%;
+  bottom: 0;
+  z-index: -1;
+  width: min(46vw, 34rem);
+  overflow: hidden;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  // Fade every edge into the page background
+  mask-image:
+    linear-gradient(to bottom, transparent, #000 25%, #000 70%, transparent),
+    linear-gradient(to right, transparent, #000 30%, #000 70%, transparent);
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
+
+  img {
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.left {
+  left: -4%;
+}
+
+.right {
+  right: -4%;
+}

@@ -1,0 +1,59 @@
+@use '../../styles/tokens' as *;
+
+.cell {
+  display: grid;
+  perspective: 1000px;
+}
+
+.tilt {
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition:
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+
+  // While the pointer is moving, follow it closely instead of easing.
+  &[data-active='true'] {
+    transition:
+      transform 0.12s linear,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+    border-color: rgba($cyan, 0.45);
+    box-shadow: 0 20px 60px -25px rgba($purple, 0.9);
+  }
+}
+
+.glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 50%),
+    rgba($cyan, 0.16),
+    rgba($purple, 0.12) 40%,
+    transparent 70%
+  );
+  transition: opacity 0.35s ease;
+
+  .tilt[data-active='true'] & {
+    opacity: 1;
+  }
+}
+
+// Content drifts slightly toward the pointer for a layered, parallax feel.
+.inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: inherit;
+  align-content: start;
+  transform: translate3d(calc(var(--nx, 0) * 5px), calc(var(--ny, 0) * 5px), 0);
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
