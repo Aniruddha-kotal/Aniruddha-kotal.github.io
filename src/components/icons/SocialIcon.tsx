@@ -7,8 +7,15 @@ import type { SocialIconName } from '@/content/content';
 //  - LinkedIn: Bootstrap Icons v1.13.2 (MIT, Copyright (c) 2019-2024 The Bootstrap Authors),
 //    https://icons.getbootstrap.com. Simple Icons no longer includes LinkedIn.
 // The marks are trademarks of their owners and are used only to point to this person's own profiles.
+// Topmate has no mark in either set, so its logo (a disc with a pac-man shaped cut-out) is redrawn
+// from the geometry of the logo supplied by the account owner, as a single-colour shape.
 
-const ICONS: Record<SocialIconName, { viewBox: string; path: string }> = {
+const ICONS: Record<SocialIconName, { viewBox: string; path: string; evenOdd?: boolean }> = {
+  topmate: {
+    viewBox: '20 20 160 160', // cropped to the disc so it matches the other icons' size
+    path: 'M100 22a78 78 0 1 0 0 156 78 78 0 1 0 0-156zM93 100L119.87 73.13A38 38 0 1 0 119.87 126.87z',
+    evenOdd: true, // the pac-man is a hole in the disc
+  },
   linkedin: {
     viewBox: '0 0 16 16',
     path: 'M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z',
@@ -50,7 +57,7 @@ export function SocialIcon({ name, size = 18, className }: SocialIconProps) {
       aria-hidden="true"
       focusable="false"
     >
-      <path d={icon.path} />
+      <path d={icon.path} fillRule={icon.evenOdd ? 'evenodd' : undefined} />
     </svg>
   );
 }

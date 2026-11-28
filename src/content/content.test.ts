@@ -50,10 +50,16 @@ describe('content', () => {
   it('lists the Instagram profile, and gives every link a brand icon', () => {
     const instagram = content.links.find((link) => link.icon === 'instagram');
     expect(instagram?.href).toBe('https://www.instagram.com/the_xoy/');
-    const known = ['linkedin', 'github', 'instagram', 'leetcode', 'codingninjas'];
+    const known = ['linkedin', 'github', 'instagram', 'leetcode', 'codingninjas', 'topmate'];
     for (const link of content.links) expect(known, link.label).toContain(link.icon);
     // One icon per link, never two links sharing a mark.
     expect(new Set(content.links.map((l) => l.icon)).size).toBe(content.links.length);
+  });
+
+  it('lists the Topmate booking page', () => {
+    const topmate = content.links.find((link) => link.icon === 'topmate');
+    expect(topmate?.label).toBe('Topmate');
+    expect(topmate?.href).toBe('https://topmate.io/aniruddha_kotal/');
   });
 
   it('uses only valid absolute https links', () => {

@@ -6,7 +6,8 @@ export type ImageName =
   'art-face' | 'art-hand' | 'about-cutout' | 'moment-kurta' | 'moment-crossed' | 'moment-rocks';
 
 /** Which brand mark to show next to a social link. See components/icons/SocialIcon.tsx. */
-export type SocialIconName = 'linkedin' | 'github' | 'instagram' | 'leetcode' | 'codingninjas';
+export type SocialIconName =
+  'linkedin' | 'github' | 'instagram' | 'leetcode' | 'codingninjas' | 'topmate';
 
 export interface LinkItem {
   label: string;
@@ -127,6 +128,7 @@ export const content: Content = {
       href: 'https://www.naukri.com/code360/profile/f1c9c071-325a-4303-81c7-9fd6dca3c23c',
       icon: 'codingninjas',
     },
+    { label: 'Topmate', href: 'https://topmate.io/aniruddha_kotal/', icon: 'topmate' },
     { label: 'Instagram', href: 'https://www.instagram.com/the_xoy/', icon: 'instagram' },
   ],
 
