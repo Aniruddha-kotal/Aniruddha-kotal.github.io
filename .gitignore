@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+coverage
+playwright-report
+test-results
+.DS_Store
+*.log
+.env*
+!.env.example
+next-env.d.ts
+tsconfig.tsbuildinfo
+# raw source images stay local; optimized output in public/img is committed
+source-images

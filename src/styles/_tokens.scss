@@ -1,0 +1,28 @@
+// Design tokens. Palette follows the 60 / 30 / 10 rule.
+// NOTE: --purple is for fills, gradients and glows only (low text contrast on --bg).
+
+$bg: #0a0e27; // 60% dominant  (Gaming Black)
+$purple: #5b36a6; // 30% secondary (Daisy Bush)
+$cyan: #00f0ff; // 10% accent    (Cyber Cyan)
+
+$bg-raised: #0f1438;
+$bg-deep: #060818;
+$text: #e8ecff;
+$text-dim: #9aa3cf;
+$line: rgba(232, 236, 255, 0.12);
+
+$bp-sm: 640px;
+$bp-md: 960px;
+$bp-lg: 1280px;
+
+@mixin up($bp) {
+  @media (min-width: $bp) {
+    @content;
+  }
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}

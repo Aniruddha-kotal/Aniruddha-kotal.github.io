@@ -1,0 +1,55 @@
+@use '../styles/tokens' as *;
+
+.main {
+  min-height: 100vh;
+  display: grid;
+  align-content: center;
+  gap: 1.5rem;
+  padding: 0 var(--pad-x);
+  background: radial-gradient(ellipse at 70% 20%, rgba($purple, 0.35), transparent 55%), var(--bg);
+}
+
+.label {
+  font-family: var(--font-label);
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+.title {
+  font-size: clamp(3.5rem, 12vw, 10rem);
+}
+
+.body {
+  max-width: 40ch;
+  color: var(--text-dim);
+}
+
+.swatches {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+
+  span {
+    display: grid;
+    place-items: center;
+    width: 5.5rem;
+    height: 5.5rem;
+    border-radius: 0.75rem;
+    font-family: var(--font-label);
+    font-size: 0.8rem;
+  }
+}
+
+.bg {
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+}
+.purple {
+  background: var(--purple);
+}
+.cyan {
+  background: var(--cyan);
+  color: var(--bg);
+}
