@@ -132,7 +132,8 @@ test.describe('resume', () => {
     expect(response.headers()['content-type']).toContain('application/pdf');
     const body = await response.body();
     expect(body.subarray(0, 4).toString()).toBe('%PDF');
-    expect(body.includes('8918086150')).toBe(false);
+    // One page. The phone number is intentionally in the PDF; the page and AI files omit it.
+    expect(body.toString('latin1').match(/\/Type\s*\/Page[^s]/g) ?? []).toHaveLength(1);
   });
 });
 

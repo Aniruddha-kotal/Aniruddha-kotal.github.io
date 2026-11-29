@@ -65,12 +65,18 @@ To add or change a photo, copy the original into `source-images/`, add an entry 
 
 ## Resume
 
+The download button serves `public/resume/Aniruddha-Kotal-Resume.pdf`. To publish a new version, either:
+
 ```bash
-npm run resume            # reads ~/Desktop/resume-typst by default
+# copy the PDF you already compiled
+cp ~/Desktop/resume-typst/resume.pdf public/resume/Aniruddha-Kotal-Resume.pdf
+
+# or compile it from the Typst source (needs `brew install typst` and the Mulish fonts)
+npm run resume
 python3 scripts/build-resume.py /path/to/resume-folder
 ```
 
-Compiles your Typst resume to `public/resume/Aniruddha-Kotal-Resume.pdf` **with the phone number removed**, because this file is public. Your original resume files are not touched. The script refuses to build if it cannot find and remove exactly one phone link.
+Your original resume files are never modified. **The PDF is published exactly as written, phone number included.** The page itself, `llms.txt`, `portfolio.md` and the structured data do not contain the number, and tests keep it that way. To publish a copy without the number, use `python3 scripts/build-resume.py --no-phone`.
 
 ## Share image (Open Graph)
 

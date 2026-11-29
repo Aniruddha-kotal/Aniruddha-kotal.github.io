@@ -41,10 +41,14 @@ describe('content', () => {
     expect(readFileSync(file).subarray(0, 4).toString()).toBe('%PDF');
   });
 
-  it('keeps the phone number out of the public resume file', () => {
+  it('serves a single-page resume PDF', () => {
+    // The phone number is deliberately inside this PDF (and only here): it is on the owner's
+    // LinkedIn too. The page, the AI files and the structured data stay free of it; see the
+    // phone-number tests in this file, render.test.ts and seo.test.ts.
     const bytes = readFileSync(path.join(publicDir, content.profile.resumePath));
-    expect(bytes.includes('8918086150')).toBe(false);
-    expect(bytes.includes('tel:')).toBe(false);
+    const pages = bytes.toString('latin1').match(/\/Type\s*\/Page[^s]/g) ?? [];
+    expect(pages).toHaveLength(1);
+    expect(bytes.length).toBeGreaterThan(20_000);
   });
 
   it('lists the Instagram profile, and gives every link a brand icon', () => {

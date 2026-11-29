@@ -63,7 +63,13 @@ const server = createServer((req, res) => {
 
   const wantsGzip = /\bgzip\b/.test(String(req.headers['accept-encoding'] ?? ''));
   if (wantsGzip && COMPRESSIBLE.has(ext)) {
-    const body = gzipSync(readFileSync(file));
+    let body;
+    try {
+      body = gzipSync(readFileSync(file));
+    } catch {
+      res.writeHead(404, { 'content-type': TYPES['.html'] }).end('not found');
+      return;
+    }
     res.writeHead(200, {
       ...headers,
       'content-encoding': 'gzip',
@@ -74,9 +80,17 @@ const server = createServer((req, res) => {
     return;
   }
 
-  headers['content-length'] = statSync(file).size;
-  res.writeHead(200, headers);
-  createReadStream(file).pipe(res);
+  // A rebuild replaces ./out while the server is running, so a file can vanish between the
+  // existence check and the read. Answer 404 instead of letting the stream error crash the process.
+  const stream = createReadStream(file);
+  stream.once('open', () => {
+    res.writeHead(200, { ...headers, 'content-length': statSync(file).size });
+    stream.pipe(res);
+  });
+  stream.once('error', () => {
+    if (!res.headersSent) res.writeHead(404, { 'content-type': TYPES['.html'] });
+    res.end('not found');
+  });
 });
 
 server.listen(port, '127.0.0.1', () => console.log(`Serving ./out on http://127.0.0.1:${port}`));
