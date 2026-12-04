@@ -3,3 +3,4 @@ node_modules
 out
 public/img
 package-lock.json
+src/content/images.generated.json
