@@ -14,20 +14,14 @@ import { existsSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import {
   alphaBBox,
-  blurChannel,
-  clamp,
   dissolve,
   extend,
   fadeBottom,
   grade,
   load,
-  luma,
-  mix,
   ramp,
   rimLight,
   save,
-  seeded,
-  smoothstep,
 } from './portraits/fx.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
@@ -83,89 +77,6 @@ async function prepare(name, original) {
   return { norm, cutout };
 }
 
-const clampIndex = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
-
-/** Horizontal box blur on a Float32 channel, to fake camera motion. */
-function motionBlur(values, w, h, radius) {
-  const out = new Float32Array(values.length);
-  for (let y = 0; y < h; y++) {
-    const row = y * w;
-    let sum = 0;
-    for (let x = -radius; x <= radius; x++) sum += values[row + clampIndex(x, 0, w - 1)];
-    for (let x = 0; x < w; x++) {
-      out[row + x] = sum / (radius * 2 + 1);
-      sum +=
-        values[row + clampIndex(x + radius + 1, 0, w - 1)] -
-        values[row + clampIndex(x - radius, 0, w - 1)];
-    }
-  }
-  return out;
-}
-
-/**
- * Black-and-white cinematic frame: the subject stays sharp while the surroundings smear into a
- * crowd-like motion blur. Grain, vignette and a navy-to-white tone map; the edges fade to
- * transparent so the frame melts into the page.
- */
-async function cinematic({ norm, cutout }, { height = 1500, seed = 5 } = {}) {
-  const photo = await load(norm, { height });
-  const { width: w, height: h } = photo;
-  const cut = await load(cutout, { width: w, height: h });
-  const n = w * h;
-  const rand = seeded(seed);
-
-  // Grayscale versions with a contrast curve.
-  const subject = new Float32Array(n);
-  const backdrop = new Float32Array(n);
-  for (let i = 0; i < n; i++) {
-    const l = luma(photo.data[i * 4], photo.data[i * 4 + 1], photo.data[i * 4 + 2]);
-    subject[i] = clamp((l - 0.5) * 1.3 + 0.5 - 0.04);
-    backdrop[i] = clamp((l - 0.5) * 1.15 + 0.5 - 0.1);
-  }
-
-  // Smear the surroundings: gaussian blur, then a long horizontal streak, twice.
-  const tmp = { width: w, height: h, data: new Uint8ClampedArray(n * 4) };
-  for (let i = 0; i < n; i++) tmp.data[i * 4] = backdrop[i] * 255;
-  let smeared = await blurChannel(tmp, 0, 12);
-  smeared = motionBlur(smeared, w, h, Math.round(w * 0.045));
-  smeared = motionBlur(smeared, w, h, Math.round(w * 0.025));
-
-  const mask = await blurChannel(cut, 3, 1.1);
-  const tone = ramp([
-    [0, '#03040d'],
-    [0.5, '#646b8c'],
-    [1, '#f1f4ff'],
-  ]);
-
-  const out = { width: w, height: h, data: new Uint8ClampedArray(n * 4) };
-  for (let y = 0; y < h; y++) {
-    for (let x = 0; x < w; x++) {
-      const i = y * w + x;
-      const fx = x / w;
-      const fy = y / h;
-
-      let v = mix(smeared[i] * 0.5, subject[i], mask[i]);
-      // Vignette: darker toward the corners, centred a little above the middle.
-      const dist = Math.hypot((fx - 0.5) * 1.15, (fy - 0.42) * 0.95);
-      v *= 1 - 0.82 * smoothstep(0.25, 0.82, dist);
-      // Film grain.
-      v += (rand() + rand() - 1) * 0.07;
-
-      const [r, g, b] = tone(clamp(v));
-      out.data[i * 4] = r;
-      out.data[i * 4 + 1] = g;
-      out.data[i * 4 + 2] = b;
-      out.data[i * 4 + 3] =
-        255 *
-        smoothstep(0, 0.1, fx) *
-        smoothstep(0, 0.1, 1 - fx) *
-        smoothstep(0, 0.07, fy) *
-        smoothstep(0, 0.16, 1 - fy);
-    }
-  }
-  return out;
-}
-
 const JOBS = {
   'about-cutout': {
     original: 'about-portrait.jpeg',
@@ -185,45 +96,6 @@ const JOBS = {
       img = extend(img, { right: Math.round(bbox.w * 0.45) });
       img = dissolve(img, { seed: 11, start: 0.5, end: 1.0, side: 'right', bbox });
       return fadeBottom(img, 0.15);
-    },
-  },
-  'moment-kurta': {
-    original: 'WhatsApp Image 2026-11-28 at 5.06.18 PM (1).jpeg',
-    async make(files) {
-      let img = await load(files.cutout, { height: 1500 });
-      const bbox = alphaBBox(img);
-      img = grade(img, {
-        saturation: 0.82,
-        strength: 0.18,
-        contrast: 1.14,
-        lift: -0.02,
-        map: SITE_MAP,
-      });
-      img = await rimLight(img, { color: CYAN, light: [-1, -0.3], sigma: 7, strength: 0.85 });
-      img = await rimLight(img, { color: PURPLE, light: [1, 0.4], sigma: 9, strength: 0.7 });
-      img = extend(img, { right: Math.round(bbox.w * 0.45) });
-      img = dissolve(img, { seed: 23, start: 0.46, end: 1.0, side: 'right', bbox });
-      return fadeBottom(img, 0.16);
-    },
-  },
-  'moment-crossed': {
-    original: 'WhatsApp Image 2026-11-28 at 5.06.20 PM.jpeg',
-    make: (files) => cinematic(files, { height: 1500, seed: 5 }),
-  },
-  'moment-rocks': {
-    original: 'WhatsApp Image 2026-11-28 at 5.06.18 PM.jpeg',
-    async make(files) {
-      let img = await load(files.cutout, { height: 1500 });
-      img = grade(img, {
-        saturation: 0.66,
-        strength: 0.26,
-        contrast: 1.18,
-        lift: -0.02,
-        map: SITE_MAP,
-      });
-      img = await rimLight(img, { color: CYAN, light: [-1, -0.5], sigma: 8, strength: 1.0 });
-      img = await rimLight(img, { color: PURPLE, light: [1, 0.2], sigma: 10, strength: 0.8 });
-      return fadeBottom(img, 0.12);
     },
   },
 };

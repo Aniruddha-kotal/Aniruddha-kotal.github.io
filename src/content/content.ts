@@ -2,8 +2,7 @@
 // (llms.txt, llms-full.txt, portfolio.md) are all generated from this file.
 // The phone number is intentionally not included because the site is public.
 
-export type ImageName =
-  'art-face' | 'art-hand' | 'about-cutout' | 'moment-kurta' | 'moment-crossed' | 'moment-rocks';
+export type ImageName = 'art-face' | 'art-hand' | 'about-cutout';
 
 /** Which brand mark to show next to a social link. See components/icons/SocialIcon.tsx. */
 export type SocialIconName =
@@ -50,13 +49,6 @@ export interface Education {
   note: string;
 }
 
-export interface GalleryItem {
-  image: ImageName;
-  alt: string;
-  /** Short caption shown under the frame. */
-  label: string;
-}
-
 export interface Content {
   site: { url: string; title: string; description: string; locale: string };
   profile: {
@@ -83,7 +75,6 @@ export interface Content {
   projects: Project[];
   education: Education[];
   achievements: string[];
-  gallery: GalleryItem[];
   backgrounds: { hero: ImageName; contact: ImageName };
 }
 
@@ -277,24 +268,6 @@ export const content: Content = {
   achievements: [
     'Solved 600+ DSA problems on LeetCode and Coding Ninjas, and holds the Ninja Dominator rank (highest) in the Coding Ninjas League.',
     'Microservices with Spring Boot, Spring Cloud, Docker and Kubernetes (Udemy certificate).',
-  ],
-
-  gallery: [
-    {
-      image: 'moment-kurta',
-      alt: 'Aniruddha Kotal in a cream kurta, looking to the side as his right side dissolves into cyan particles',
-      label: 'Dissolve',
-    },
-    {
-      image: 'moment-crossed',
-      alt: 'Black and white portrait of Aniruddha Kotal with arms crossed, sharp against a blurred background',
-      label: 'Noir',
-    },
-    {
-      image: 'moment-rocks',
-      alt: 'Aniruddha Kotal in sunglasses and a checked jacket, seated with hands clasped, lit with cyan and purple edge light',
-      label: 'Signal',
-    },
   ],
 
   backgrounds: { hero: 'art-face', contact: 'art-hand' },

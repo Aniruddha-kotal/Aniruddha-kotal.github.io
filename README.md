@@ -49,15 +49,15 @@ This writes AVIF and WebP at several widths to `public/img/` with EXIF and GPS d
 
 ## Portraits (cut-outs and effects)
 
-The About portrait and the Moments frames are made from your photos by `npm run portraits`:
+The About portrait is made from your photo by `npm run portraits`:
 
 1. Each photo is cut out with Apple's on-device Vision model (`scripts/cutout.swift`, the same one behind "Copy Subject" in Photos). Nothing is uploaded. It needs macOS 14 or newer and the Xcode command line tools; the first run compiles the tool.
-2. A per-photo treatment from `scripts/make-portraits.mjs` is applied: palette grade, cyan and purple rim lights, particles dissolving off one side, or a black-and-white "sharp subject, smeared crowd" look with grain and vignette.
+2. A treatment from `scripts/make-portraits.mjs` is applied: palette grade, cyan and purple rim lights, and particles dissolving off one side.
 3. Results land in `source-images/` (git-ignored): `cutouts/` holds the plain transparent PNGs, `processed/` the finished artwork. Then `npm run images` optimises them into `public/img/`.
 
 ```bash
 npm run portraits              # all of them (a few seconds)
-npm run portraits moment-kurta # just one
+npm run portraits about-cutout # just one
 npm run images                 # optimise the results for the site
 ```
 

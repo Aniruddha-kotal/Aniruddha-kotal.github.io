@@ -6,12 +6,7 @@ import { allImageNames, getImage, imagePath, imageSrcSet } from './images';
 const publicDir = path.resolve(__dirname, '../../public');
 
 function referencedImages(): ImageName[] {
-  return [
-    content.profile.portrait,
-    content.backgrounds.hero,
-    content.backgrounds.contact,
-    ...content.gallery.map((g) => g.image),
-  ];
+  return [content.profile.portrait, content.backgrounds.hero, content.backgrounds.contact];
 }
 
 describe('content', () => {
@@ -83,11 +78,7 @@ describe('content', () => {
     expect(content.stats.length).toBe(4);
   });
 
-  it('gives every gallery image alt text', () => {
-    for (const item of content.gallery) {
-      expect(item.alt.trim().length).toBeGreaterThan(10);
-      expect(item.label.trim().length).toBeGreaterThan(0);
-    }
+  it('gives the portrait alt text', () => {
     expect(content.profile.portraitAlt.trim().length).toBeGreaterThan(10);
   });
 });
@@ -128,8 +119,7 @@ describe('images', () => {
     }
   });
 
-  it('uses transparent cut-outs for the portrait and every moment', () => {
+  it('uses a transparent cut-out for the portrait', () => {
     expect(getImage(content.profile.portrait).alpha).toBe(true);
-    for (const item of content.gallery) expect(getImage(item.image).alpha, item.image).toBe(true);
   });
 });

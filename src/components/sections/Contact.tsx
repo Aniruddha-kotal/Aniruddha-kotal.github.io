@@ -11,7 +11,7 @@ import styles from './sections.module.scss';
 export function Contact() {
   const { profile, links, education, achievements, backgrounds } = content;
   return (
-    <Section id="contact" index="06" title="Contact">
+    <Section id="contact" index="05" title="Contact">
       <BackdropArt name={backgrounds.contact} side="right" opacity={0.5} />
       <div className={styles.contact}>
         <TextReveal

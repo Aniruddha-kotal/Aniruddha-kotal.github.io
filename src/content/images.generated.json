@@ -4,7 +4,10 @@
     "aspect": 0.5625,
     "width": 720,
     "height": 1280,
-    "widths": [480, 720],
+    "widths": [
+      480,
+      720
+    ],
     "alpha": false,
     "blur": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAcABADASIAAhEBAxEB/8QAGQAAAQUAAAAAAAAAAAAAAAAAAwACBAUG/8QAHhAAAgMAAgMBAAAAAAAAAAAAAQIAAxEEEgUUIUH/xAAWAQEBAQAAAAAAAAAAAAAAAAACAQT/xAAXEQADAQAAAAAAAAAAAAAAAAAAARFB/9oADAMBAAIRAxEAPwDDiEallrD5qn9huMa1Qs9fcyVdzq38T660hWD72mmKAbeFarFToOR99xu67gwZ8gooaU//2Q=="
   },
@@ -13,7 +16,10 @@
     "aspect": 0.6437,
     "width": 719,
     "height": 1117,
-    "widths": [480, 719],
+    "widths": [
+      480,
+      719
+    ],
     "alpha": false,
     "blur": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAZABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAEDBv/EABsQAAMBAQADAAAAAAAAAAAAAAABAhEDEiFB/8QAFgEBAQEAAAAAAAAAAAAAAAAAAgAE/8QAFhEBAQEAAAAAAAAAAAAAAAAAABEh/9oADAMBAAIRAxEAPwDDpaBbg1Na/gd6npTuZ8UaJgo7g99CAKf/2Q=="
   },
@@ -22,34 +28,11 @@
     "aspect": 1.0535,
     "width": 1440,
     "height": 1367,
-    "widths": [480, 960, 1440],
-    "alpha": true,
-    "blur": ""
-  },
-  "moment-kurta": {
-    "kind": "alpha",
-    "aspect": 1.0227,
-    "width": 1440,
-    "height": 1408,
-    "widths": [480, 960, 1440],
-    "alpha": true,
-    "blur": ""
-  },
-  "moment-crossed": {
-    "kind": "alpha",
-    "aspect": 0.75,
-    "width": 1125,
-    "height": 1500,
-    "widths": [480, 960, 1125],
-    "alpha": true,
-    "blur": ""
-  },
-  "moment-rocks": {
-    "kind": "alpha",
-    "aspect": 0.75,
-    "width": 1125,
-    "height": 1500,
-    "widths": [480, 960, 1125],
+    "widths": [
+      480,
+      960,
+      1440
+    ],
     "alpha": true,
     "blur": ""
   }

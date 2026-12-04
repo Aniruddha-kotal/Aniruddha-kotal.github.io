@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { openSite, scrollThroughPage, trackErrors } from './helpers';
 
-const SECTIONS = ['hero', 'about', 'experience', 'skills', 'projects', 'gallery', 'contact'];
+const SECTIONS = ['hero', 'about', 'experience', 'skills', 'projects', 'contact'];
 
 test.describe('page load', () => {
   test('loads cleanly and the intro loader gets out of the way', async ({ page }) => {
@@ -18,7 +18,7 @@ test.describe('page load', () => {
     await openSite(page);
     for (const id of SECTIONS) await expect(page.locator(`#${id}`)).toBeAttached();
     await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
-    await expect(page.getByRole('heading', { level: 2 })).toHaveCount(6);
+    await expect(page.getByRole('heading', { level: 2 })).toHaveCount(5);
   });
 
   test('never scrolls sideways', async ({ page }) => {

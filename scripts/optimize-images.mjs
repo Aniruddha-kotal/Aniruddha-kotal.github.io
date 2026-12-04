@@ -22,9 +22,6 @@ const SOURCES = [
   { file: '826adf9ea947cf9442a6bb7b7025538a.jpg', name: 'art-face', kind: 'art' },
   { file: '8e63d097d80271a79ef811a4ce88522a.jpg', name: 'art-hand', kind: 'art' },
   { file: 'processed/about-cutout.png', name: 'about-cutout', kind: 'alpha' },
-  { file: 'processed/moment-kurta.png', name: 'moment-kurta', kind: 'alpha' },
-  { file: 'processed/moment-crossed.png', name: 'moment-crossed', kind: 'alpha' },
-  { file: 'processed/moment-rocks.png', name: 'moment-rocks', kind: 'alpha' },
 ];
 
 const WIDTHS = [480, 960, 1440];

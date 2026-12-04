@@ -44,7 +44,7 @@ describe('Home page', () => {
     const informative = imgs.filter((img) => img.getAttribute('alt'));
     const decorative = imgs.filter((img) => img.getAttribute('alt') === '');
 
-    expect(informative).toHaveLength(1 + content.gallery.length);
+    expect(informative).toHaveLength(1);
     expect(decorative.length).toBeGreaterThan(0);
     for (const img of imgs) {
       expect(img).toHaveAttribute('width');
